@@ -1,0 +1,1698 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Masar</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="dark-mode.css">
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Msar - منصة تعليمية للثانوية العامة تقدم دروس فيديو مجانية وتمارين تفاعلية.">
+  <meta name="keywords" content="تعليم, ثانوية عامة, كورسات, Masar">
+  <!-- Schema.org Data -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "EducationalOrganization",
+      "name": "Masar",
+      "url": "https://yourdomain.com",
+      "logo": "https://yourdomain.com/logo.png",ئ
+      "description": "منصة تعليمية للثانوية العامة تقدم دروس فيديو مجانية وتمارين تفاعلية."
+    }
+  </script>
+  <style>
+    body {
+      background: linear-gradient(120deg, #f8fafc 0%, #e3f0ff 100%);
+      color: #232946;
+      transition: background 0.4s;
+    }
+
+    body.dark-mode {
+      background: linear-gradient(120deg, #181a2a 0%, #232946 100%);
+      color: #fff;
+    }
+
+    .hero-section-animated {
+      background: linear-gradient(120deg, #2563ebcc 60%, #6366f1cc 100%);
+      color: #fff;
+      border-radius: 2.2rem;
+      box-shadow: 0 8px 32px #2563eb33, 0 1.5px 8px #6366f144;
+      padding: 2.5rem 2rem 2.5rem 2.5rem;
+      position: relative;
+      overflow: hidden;
+      animation: heroCardPop 1.2s cubic-bezier(.39, .575, .56, 1) both;
+    }
+
+    body.dark-mode .hero-section-animated {
+      background: linear-gradient(120deg, #232946cc 60%, #6366f1cc 100%);
+      color: #fff;
+      box-shadow: 0 8px 32px #23294655, 0 1.5px 8px #6366f144;
+    }
+
+    .hero-section-animated h1,
+    .hero-section-animated p,
+    .hero-section-animated button {
+      animation: floatIn 1.2s cubic-bezier(.39, .575, .56, 1) both;
+    }
+
+    .hero-section-animated h1 {
+      animation-delay: 0.1s;
+    }
+
+    .hero-section-animated p {
+      animation-delay: 0.3s;
+    }
+
+    .hero-section-animated button {
+      animation-delay: 0.5s;
+    }
+
+    .hero-section-animated img {
+      animation: floatImg 2.5s ease-in-out infinite alternate;
+      box-shadow: 0 8px 32px #6366f133;
+      border-radius: 2rem;
+    }
+
+    @keyframes floatIn {
+      0% {
+        opacity: 0;
+        transform: translateY(40px) scale(0.95);
+      }
+
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes floatImg {
+      0% {
+        transform: translateY(0) scale(1) rotate(0);
+      }
+
+      50% {
+        transform: translateY(-18px) scale(1.04) rotate(2deg);
+      }
+
+      100% {
+        transform: translateY(0) scale(1) rotate(0);
+      }
+    }
+
+    /* تحسين ألوان باقي السكشنات لتكون ناعمة ومتناسقة */
+    section.container,
+    .courses-section,
+    .teachers-section,
+    .cta-section,
+    .new-section {
+      background: linear-gradient(120deg, #fff 60%, #e3f0ff 100%);
+      border-radius: 2em;
+      box-shadow: 0 4px 24px #2563eb11;
+      margin-bottom: 3em;
+      padding: 2.5em 1.5em;
+      transition: background 0.4s;
+    }
+
+    body.dark-mode section.container,
+    body.dark-mode .courses-section,
+    body.dark-mode .teachers-section,
+    body.dark-mode .cta-section,
+    body.dark-mode .new-section {
+      background: linear-gradient(120deg, #232946 60%, #181a2a 100%);
+      color: #fff;
+      box-shadow: 0 4px 24px #23294633;
+    }
+
+    /* انميشن احترافي للهيرو سكشن */
+    .hero-section-animated {
+      background: linear-gradient(120deg, #2563ebcc 60%, #6366f1cc 100%);
+      color: #fff;
+      border-radius: 2.2rem;
+      box-shadow: 0 8px 32px #2563eb33, 0 1.5px 8px #6366f144;
+      padding: 2.5rem 2rem 2.5rem 2.5rem;
+      position: relative;
+      overflow: hidden;
+      animation: heroCardPop 1.2s cubic-bezier(.39, .575, .56, 1) both;
+    }
+
+    @keyframes heroCardPop {
+      0% {
+        opacity: 0;
+        transform: scale(0.92) translateY(60px) skewY(2deg);
+        filter: blur(2px);
+      }
+
+      60% {
+        opacity: 1;
+        transform: scale(1.04) translateY(-8px) skewY(-2deg);
+        filter: blur(0);
+      }
+
+      100% {
+        opacity: 1;
+        transform: scale(1) translateY(0) skewY(0);
+        filter: blur(0);
+      }
+    }
+
+    .hero-section-animated h1 {
+      background: linear-gradient(90deg, #fff 60%, #a5b4fc 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      font-weight: bold;
+      letter-spacing: 0.08em;
+      filter: drop-shadow(0 2px 12px #fff2);
+      animation: heroTitlePop 1.1s 0.2s cubic-bezier(.39, .575, .56, 1) both;
+    }
+
+    @keyframes heroTitlePop {
+      0% {
+        opacity: 0;
+        transform: scale(0.85) translateY(40px);
+        letter-spacing: 0.1em;
+      }
+
+      60% {
+        opacity: 1;
+        transform: scale(1.08) translateY(-8px);
+        letter-spacing: 0.18em;
+      }
+
+      80% {
+        transform: scale(0.98) translateY(2px);
+        letter-spacing: 0.12em;
+      }
+
+      100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+        letter-spacing: 0.08em;
+      }
+    }
+
+    .hero-section-animated p {
+      font-size: 1.3em;
+      margin-bottom: 1.5rem;
+      animation: fadeInUp 1s 0.5s both;
+    }
+
+    .hero-section-animated::before {
+      content: '';
+      position: absolute;
+      left: -60px;
+      top: -60px;
+      width: 180px;
+      height: 180px;
+      background: radial-gradient(circle, #fff3 60%, transparent 100%);
+      border-radius: 50%;
+      z-index: 0;
+      animation: heroGlow 2.5s infinite alternate;
+    }
+
+    @keyframes heroGlow {
+      0% {
+        opacity: 0.7;
+        transform: scale(1);
+      }
+
+      100% {
+        opacity: 1;
+        transform: scale(1.12);
+      }
+    }
+
+    body.dark-mode .hero-section-animated {
+      background: linear-gradient(120deg, #232946cc 60%, #6366f1cc 100%);
+      color: #fff;
+      box-shadow: 0 8px 32px #23294655, 0 1.5px 8px #6366f144;
+    }
+
+    body.dark-mode .hero-section-animated h1 {
+      background: linear-gradient(90deg, #a5b4fc 60%, #fff 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      filter: drop-shadow(0 2px 12px #a5b4fc33);
+    }
+
+    body.dark-mode .hero-section-animated::before {
+      background: radial-gradient(circle, #a5b4fc33 60%, transparent 100%);
+    }
+
+    /* زر عائم للواتساب */
+    #whatsapp-float {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      z-index: 9999;
+      background: #25d366;
+      color: #fff;
+      border-radius: 50%;
+      width: 60px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      box-shadow: 0 8px 32px #25d36655, 0 2px 8px #25d36633;
+      transition: background 0.3s, transform 0.2s;
+      animation: floatBtn 1.5s infinite alternate, pulseWhats 1.7s infinite;
+    }
+
+    #whatsapp-float:hover {
+      background: #128c7e;
+      transform: scale(1.08) rotate(-6deg);
+    }
+
+    @keyframes floatBtn {
+      0% {
+        transform: translateY(0);
+      }
+
+      100% {
+        transform: translateY(-10px);
+      }
+    }
+
+    @keyframes pulseWhats {
+      0% {
+        box-shadow: 0 0 0 0 #25d36644;
+      }
+
+      100% {
+        box-shadow: 0 0 0 16px #25d36611;
+      }
+    }
+
+    /* تحسين إضافي للدروب داون الملف الشخصي + انميشن */
+    .profile-dropdown-menu .dropdown-menu {
+      border-radius: 1.2em;
+      box-shadow: 0 8px 32px #2563eb22, 0 1.5px 8px #2563eb11;
+      animation: fadeDropdown 0.35s cubic-bezier(.4, 2, .6, 1);
+      border: none;
+      background: linear-gradient(135deg, #f8fafc 80%, #e0e7ff 100%);
+      padding-top: 0.5em;
+      padding-bottom: 0.5em;
+      min-width: 250px;
+    }
+
+    .profile-dropdown-menu .dropdown-item {
+      border-radius: 0.8em;
+      margin: 0.1em 0.3em;
+      transition: background 0.2s, color 0.2s, transform 0.2s;
+      font-size: 1.08em;
+      position: relative;
+      z-index: 1;
+    }
+
+    .profile-dropdown-menu .dropdown-item:active,
+    .profile-dropdown-menu .dropdown-item:focus,
+    .profile-dropdown-menu .dropdown-item:hover {
+      background: linear-gradient(90deg, #2563eb11 60%, #6366f111 100%);
+      color: #2563eb;
+      transform: scale(1.04);
+    }
+
+    .profile-dropdown-menu .dropdown-divider {
+      margin: 0.3em 0;
+      border-top: 1.5px solid #e0e7ff;
+    }
+
+    .profile-dropdown-menu .dropdown-item.text-danger {
+      color: #e11d48 !important;
+    }
+
+    .profile-dropdown-menu .dropdown-item.text-danger:hover {
+      background: #fee2e2;
+      color: #b91c1c !important;
+    }
+
+    .profile-dropdown-menu .dropdown-item i {
+      min-width: 1.5em;
+      text-align: center;
+    }
+
+    .profile-dropdown-menu .dropdown-item.selected {
+      background: #2563eb22;
+      color: #2563eb;
+    }
+
+    body.dark-mode .profile-dropdown-menu .dropdown-menu {
+      background: linear-gradient(135deg, #232946 80%, #1a1a2e 100%);
+      box-shadow: 0 8px 32px #23294655;
+      border: none;
+    }
+
+    body.dark-mode .profile-dropdown-menu .dropdown-item {
+      color: #a5b4fc;
+    }
+
+    body.dark-mode .profile-dropdown-menu .dropdown-item:active,
+    body.dark-mode .profile-dropdown-menu .dropdown-item:focus,
+    body.dark-mode .profile-dropdown-menu .dropdown-item:hover {
+      background: linear-gradient(90deg, #6366f122 60%, #232946 100%);
+      color: #a5b4fc;
+    }
+
+    body.dark-mode .profile-dropdown-menu .dropdown-divider {
+      border-top: 1.5px solid #6366f1;
+    }
+
+    body.dark-mode .profile-dropdown-menu .dropdown-item.text-danger:hover {
+      background: #7f1d1d;
+      color: #fff !important;
+    }
+
+    /* انميشن ظهور للصورة داخل الدروب داون */
+    .profile-dropdown-menu .dropdown-item.text-center img {
+      animation: popImg 0.7s cubic-bezier(.39, .575, .56, 1) both;
+    }
+
+    @keyframes popImg {
+      0% {
+        opacity: 0;
+        transform: scale(0.7) rotate(-8deg);
+      }
+
+      60% {
+        opacity: 1;
+        transform: scale(1.08) rotate(4deg);
+      }
+
+      100% {
+        opacity: 1;
+        transform: scale(1) rotate(0);
+      }
+    }
+
+    /* تحسين زر ابدأ التعلم الآن */
+    .hero-section-animated .btn-light {
+      border-radius: 2em;
+      font-weight: bold;
+      box-shadow: 0 2px 12px #fff2;
+      transition: background 0.3s, color 0.3s, box-shadow 0.3s, transform 0.2s;
+      padding: 0.7em 2.2em;
+      font-size: 1.15em;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-section-animated .btn-light:hover {
+      background: linear-gradient(90deg, #6366f1 60%, #fff 100%);
+      color: #2563eb;
+      box-shadow: 0 4px 16px #6366f144;
+      transform: scale(1.04);
+    }
+
+    .hero-section-animated .btn-light i {
+      transition: transform 0.3s;
+    }
+
+    .hero-section-animated .btn-light:hover i {
+      transform: translateX(-6px) scale(1.15);
+    }
+
+    /* ====== Animations for improved sections ====== */
+    .hero-animate-pop {
+      animation: fadeInUp 1.2s both;
+    }
+
+    .hero-title-animate {
+      animation: heroTitlePop 1.1s 0.2s both;
+    }
+
+    .hero-desc-animate {
+      animation: fadeInUp 1.2s 0.4s both;
+    }
+
+    .hero-btn-animate {
+      animation: fadeInUp 1.2s 0.6s both;
+    }
+
+    .hero-img-animate {
+      animation: popImg 1.2s 0.7s both;
+    }
+
+    .courses-animate-pop {
+      animation: fadeInUp 1.2s 0.2s both;
+    }
+
+    .courses-title-animate {
+      animation: fadeInUp 1.2s 0.3s both;
+    }
+
+    .courses-btn-animate {
+      animation: pulseBtn 1.5s 0.7s both;
+    }
+
+    @keyframes pulseBtn {
+      0% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 #2563eb33;
+      }
+
+      70% {
+        transform: scale(1.05);
+        box-shadow: 0 0 0 10px #2563eb11;
+      }
+
+      100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 #2563eb00;
+      }
+    }
+
+    .teachers-animate-pop {
+      animation: fadeInUp 1.2s 0.2s both;
+    }
+
+    .teachers-title-animate {
+      animation: fadeInUp 1.2s 0.3s both;
+    }
+
+    .teachers-desc-animate {
+      animation: fadeInUp 1.2s 0.4s both;
+    }
+
+    .teachers-btn-animate {
+      animation: pulseBtn 1.5s 0.7s both;
+    }
+
+    .cta-animate-pop {
+      animation: fadeInUp 1.2s 0.2s both;
+    }
+
+    .cta-title-animate {
+      animation: fadeInUp 1.2s 0.3s both;
+    }
+
+    .cta-desc-animate {
+      animation: fadeInUp 1.2s 0.4s both;
+    }
+
+    .cta-desc2-animate {
+      animation: fadeInUp 1.2s 0.5s both;
+    }
+
+    .cta-btn-animate {
+      animation: pulseBtn 1.5s 0.7s both;
+    }
+
+    .cta-img-animate {
+      animation: popImg 1.2s 0.7s both;
+    }
+
+    @keyframes fadeInUp {
+      0% {
+        opacity: 0;
+        transform: translateY(40px);
+      }
+
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .cta-highlight {
+      color: #fff;
+      text-shadow: 0 2px 8px #23294633;
+      transition: color 0.3s;
+    }
+
+    body.dark-mode .cta-highlight {
+      color: #a5b4fc;
+      text-shadow: 0 2px 8px #0008;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Header -->
+  <header class="navbar navbar-expand-lg navbar-light custom-navbar sticky-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold text-primary" href="index.html">
+        <img src="./img/logo.png" alt="Msar Logo">
+        <span class="site-name">Masar</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link active" href="index.html">الرئيسية</a></li>
+          <li class="nav-item"><a class="nav-link" href="courses.html">الكورسات</a></li>
+          <li class="nav-item"><a class="nav-link" href="teachers.html">المدرسين</a></li>
+          <li class="nav-item"><a class="nav-link" href="quize.html">اختبارات</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">عن الموقع</a></li>
+
+          <!-- أيقونة المهام منفصلة للموبايل فقط -->
+          <li class="nav-item dropdown d-md-none">
+            <a class="nav-link position-relative" href="#" id="tasksMenu" role="button" data-bs-toggle="dropdown"
+              aria-expanded="false" title="المهام">
+              <i class="fas fa-tasks fa-lg"></i>
+              <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
+                id="tasks-badge" style="font-size:0.7em;display:none;">0</span>
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="tasksMenu" style="min-width: 320px;">
+              <li class="dropdown-header fw-bold text-primary"><i class="fas fa-tasks me-2"></i>مهامي</li>
+              <li>
+                <hr class="dropdown-divider">
+              </li>
+              <li>
+                <div id="tasks-list" style="max-height:220px;overflow-y:auto;">
+                  <!-- المهام ستظهر هنا -->
+                </div>
+              </li>
+              <li>
+                <hr class="dropdown-divider">
+              </li>
+              <li>
+                <button class="dropdown-item text-center text-success" id="add-task-btn"><i class="fas fa-plus"></i>
+                  إضافة مهمة جديدة</button>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <button id="theme-toggle" class="theme-toggle ms-2">
+              <i class="fas fa-moon"></i>
+            </button>
+          </li>
+        </ul>
+        <!-- زر بحث احترافي في الهيدر -->
+        <form class="d-flex me-3 position-relative search-form-animated" role="search" id="header-search-form"
+          autocomplete="off" style="max-width:350px;">
+          <input class="form-control me-2 rounded-pill shadow-sm search-input-animated" type="search"
+            id="header-search-input" placeholder="ابحث عن كورس أو مدرس..." aria-label="بحث" autocomplete="off"
+            style="transition: box-shadow 0.3s, border-color 0.3s; border:2px solid #2563eb; background:var(--bs-light);">
+          <button class="btn btn-primary rounded-pill px-4 search-btn-animated" type="submit"
+            style="box-shadow:0 2px 8px #2563eb33;transition:box-shadow 0.3s, background 0.3s;"><i
+              class="fas fa-search"></i></button>
+          <div id="header-search-results"
+            class="list-group position-absolute w-100 bg-white border rounded shadow-lg mt-2"
+            style="z-index:9999;top:100%;right:0;display:none;max-height:320px;overflow-y:auto;"></div>
+        </form>
+        <div class="d-flex align-items-center" id="header-auth-area">
+          <!-- سيتم توليد الدروب داون الخاص بالملف الشخصي هنا تلقائياً -->
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main>
+    <!-- Hero Section with Illustration -->
+    <section class="bg-primary text-white rounded-3 p-5 mb-5 mt-4 mx-3 mx-md-4 hero-section-animated hero-animate-pop">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-lg-6 d-flex flex-column gap-4">
+            <h1 class="display-5 fw-bold mb-7 hero-title-animate"> منصة Masar</h1>
+            <p class="fs-4 mb-4 hero-desc-animate">
+              هي منصه تعليمية للثانويه العامة متكاملة بها كل ما يحتاجه الطالب ليتفوق في مكان واحد.</p>
+            <button class="btn btn-light btn-lg text-primary hero-btn-animate"
+              onclick="location.href='course-details.html'">
+              ابدأ التعلم الآن <i class="fas fa-arrow-left ms-2"></i>
+            </button>
+          </div>
+          <div class="col-lg-6">
+            <img src="./img/q.svg" alt="Illustration" class="img-fluid hero-img-animate" loading="lazy"
+              style="max-width: 420px; border-radius: 2rem; box-shadow: 0 8px 32px #6366f133;">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Grade and Stream Filter Section -->
+    <section class="container mb-5 animate__animated animate__fadeIn filter-section">
+      <h2 class="fs-1 fw-bold section-title">انت سنة كام ؟ </h2>
+
+      <div class="d-flex justify-content-center align-items-center mb-4">
+
+        <select id="gradeFilter" class="form-select me-2">
+          <option value="all">كل الصفوف</option>
+          <option value="grade1">أولى ثانوي</option>
+          <option value="grade2">ثانية ثانوي</option>
+          <option value="grade3">ثالثة ثانوي</option>
+        </select>
+        <select id="streamFilter" class="form-select ms-2">
+          <option value="all">كل الشعب</option>
+          <option value="science">علمي</option>
+          <option value="literature">أدبي</option>
+          <option value="math">رياضة</option>
+        </select>
+      </div>
+      <div class="row g-4" id="gradeCardsContainer">
+        <div class="col-md-4 grade-card" data-grade="grade1" data-stream="all">
+          <div class="grade-card-content">
+            <h3 class="grade-card-title">أولى ثانوي</h3>
+            <div class="grade-card-subjects">
+              <a href="course-details.html?grade=1&subject=math" class="subject-link d-block mb-2">الرياضيات</a>
+              <a href="course-details.html?grade=1&subject=physics" class="subject-link d-block mb-2">الفيزياء</a>
+              <a href="course-details.html?grade=1&subject=chemistry" class="subject-link d-block mb-2">الكيمياء</a>
+              <div class="more-subjects">
+                <a href="course-details.html?grade=1&subject=biology" class="subject-link d-block mb-2">الأحياء</a>
+                <a href="course-details.html?grade=1&subject=arabic" class="subject-link d-block mb-2">اللغة العربية</a>
+                <a href="course-details.html?grade=1&subject=english" class="subject-link d-block mb-2">اللغة
+                  الإنجليزية</a>
+              </div>
+            </div>
+            <button class="btn btn-outline-primary" onclick="toggleSubjects(this)">عرض المزيد <i
+                class="fas fa-arrow-down ms-2"></i></button>
+          </div>
+        </div>
+        <div class="col-md-4 grade-card" data-grade="grade2" data-stream="all">
+          <div class="grade-card-content">
+            <h3 class="grade-card-title">ثانية ثانوي</h3>
+            <div class="grade-card-subjects">
+              <a href="course-details.html?grade=2&subject=math" class="subject-link d-block mb-2">الرياضيات</a>
+              <a href="course-details.html?grade=2&subject=physics" class="subject-link d-block mb-2">الفيزياء</a>
+              <a href="course-details.html?grade=2&subject=chemistry" class="subject-link d-block mb-2">الكيمياء</a>
+              <div class="more-subjects">
+                <a href="course-details.html?grade=2&subject=biology" class="subject-link d-block mb-2">الأحياء</a>
+                <a href="course-details.html?grade=2&subject=arabic" class="subject-link d-block mb-2">اللغة العربية</a>
+                <a href="course-details.html?grade=2&subject=english" class="subject-link d-block mb-2">اللغة
+                  الإنجليزية</a>
+              </div>
+            </div>
+            <button class="btn btn-outline-primary" onclick="toggleSubjects(this)">عرض المزيد <i
+                class="fas fa-arrow-down ms-2"></i></button>
+          </div>
+        </div>
+        <div class="col-md-4 grade-card" data-grade="grade3" data-stream="all">
+          <div class="grade-card-content">
+            <h3 class="grade-card-title">ثالثة ثانوي</h3>
+            <div class="grade-card-subjects">
+              <a href="course-details.html?grade=3&subject=math" class="subject-link d-block mb-2">الرياضيات</a>
+              <a href="course-details.html?grade=3&subject=physics" class="subject-link d-block mb-2">الفيزياء</a>
+              <a href="course-details.html?grade=3&subject=chemistry" class="subject-link d-block mb-2">الكيمياء</a>
+              <div class="more-subjects">
+                <a href="course-details.html?grade=3&subject=biology" class="subject-link d-block mb-2">الأحياء</a>
+                <a href="course-details.html?grade=3&subject=arabic" class="subject-link d-block mb-2">اللغة العربية</a>
+                <a href="course-details.html?grade=3&subject=english" class="subject-link d-block mb-2">اللغة
+                  الإنجليزية</a>
+              </div>
+            </div>
+            <button class="btn btn-outline-primary" onclick="toggleSubjects(this)">عرض المزيد <i
+                class="fas fa-arrow-down ms-2"></i></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Courses Section with Illustration -->
+    <section class="courses-section mb-5 animate__animated animate__fadeIn courses-animate-pop">
+      <div class="container">
+        <h2 class="fs-1 fw-bold section-title courses-title-animate">الكورسات المتاحة</h2>
+        <div class="row g-4 justify-content-center" id="courses-container">
+          <!-- تحميل الكورسات عبر جافاسكريبت -->
+          <div class="col-md-6 col-lg-4">
+            <div class="card course-card h-100">
+              <img src="https://placehold.co/600x400/2563eb/FFF?text=الرياضيات" class="card-img-top"
+                alt="الرياضيات للثانوية العامة" style="height: 200px; object-fit: cover;">
+              <div class="card-body">
+                <h3 class="card-title fs-4 fw-bold">الرياضيات للثانوية العامة</h3>
+                <p class="card-text text-muted mb-2">أ. محمد أحمد</p>
+                <p class="card-text mb-4">شرح كامل لمنهج الرياضيات للثانوية العامة يشمل الجبر والهندسة والتفاضل والتكامل
+                </p>
+                <div class="d-flex justify-content بين text-muted mb-4">
+                  <div>
+                    <i class="fas fa-video me-1"></i>
+                    <span>24 درس</span>
+                  </div>
+                  <div>
+                    <i class="fas fa-users me-1"></i>
+                    <span>1250 طالب</span>
+                  </div>
+                </div>
+                <a href="course-details.html?id=1" class="btn btn-light w-100">مشاهدة الكورس</a>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="card course-card h-100">
+              <img src="https://placehold.co/600x400/2563eb/FFF?text=الفيزياء" class="card-img-top"
+                alt="الفيزياء للثانوية العامة" style="height: 200px; object-fit: cover;">
+              <div class="card-body">
+                <h3 class="card-title fs-4 fw-bold">الفيزياء للثانوية العامة</h3>
+                <p class="card-text text-muted mb-2">د. سمير محمود</p>
+                <p class="card-text mb-4">شرح مفصل لمنهج الفيزياء للثانوية العامة مع تجارب عملية وحل مسائل</p>
+                <div class="d-flex justify-content بين text-muted mb-4">
+                  <div>
+                    <i class="fas fa-video me-1"></i>
+                    <span>18 درس</span>
+                  </div>
+                  <div>
+                    <i class="fas fa-users me-1"></i>
+                    <span>980 طالب</span>
+                  </div>
+                </div>
+                <a href="course-details.html?id=2" class="btn btn-light w-100">مشاهدة الكورس</a>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="card course-card h-100">
+              <img src="https://placehold.co/600x400/2563eb/FFF?text=اللغة+العربية" class="card-img-top"
+                alt="اللغة العربية للثانوية العامة" style="height: 200px; object-fit: cover;">
+              <div class="card-body">
+                <h3 class="card-title fs-4 fw-bold">اللغة العربية للثانوية العامة</h3>
+                <p class="card-text text-muted mb-2">أ. فاطمة علي</p>
+                <p class="card-text mb-4">شرح النحو والصرف والبلاغة والأدب العربي للثانوية العامة</p>
+                <div class="d-flex justify-content بين text-muted mb-4">
+                  <div>
+                    <i class="fas fa-video me-1"></i>
+                    <span>30 درس</span>
+                  </div>
+                  <div>
+                    <i class="fas fa-users me-1"></i>
+                    <span>1500 طالب</span>
+                  </div>
+                </div>
+                <a href="course-details.html?id=3" class="btn btn-light w-100">مشاهدة الكورس</a>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="card course-card h-100">
+              <img src="https://placehold.co/600x400/2563eb/FFF?text=الكيمياء" class="card-img-top"
+                alt="الكيمياء للثانوية العامة" style="height: 200px; object-fit: cover;">
+              <div class="card-body">
+                <h3 class="card-title fs-4 fw-bold">الكيمياء للثانوية العامة</h3>
+                <p class="card-text text-muted mb-2">د. خالد عبدالله</p>
+                <p class="card-text mb-4">شرح منهج الكيمياء العضوية وغير العضوية للثانوية العامة</p>
+                <div class="d-flex justify-content بين text-muted mb-4">
+                  <div>
+                    <i class="fas fa-video me-1"></i>
+                    <span>22 درس</span>
+                  </div>
+                  <div>
+                    <i class="fas fa-users me-1"></i>
+                    <span>870 طالب</span>
+                  </div>
+                </div>
+                <a href="course-details.html?id=4" class="btn btn-light w-100">مشاهدة الكورس</a>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="card course-card h-100">
+              <img src="https://placehold.co/600x400/2563eb/FFF?text=الأحياء" class="card-img-top"
+                alt="الأحياء للثانوية العامة" style="height: 200px; object-fit: cover;">
+              <div class="card-body">
+                <h3 class="card-title fs-4 fw-bold">الأحياء للثانوية العامة</h3>
+                <p class="card-text text-muted mb-2">د. سارة حسن</p>
+                <p class="card-text mb-4">شرح علم الأحياء للثانوية العامة بطريقة مبسطة ومفهومة</p>
+                <div class="d-flex justify-content بين text-muted mb-4">
+                  <div>
+                    <i class="fas fa-video me-1"></i>
+                    <span>20 درس</span>
+                  </div>
+                  <div>
+                    <i class="fas fa-users me-1"></i>
+                    <span>750 طالب</span>
+                  </div>
+                </div>
+                <a href="course-details.html?id=5" class="btn btn-light w-100">مشاهدة الكورس</a>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="card course-card h-100">
+              <img src="https://placehold.co/600x400/2563eb/FFF?text=اللغة+الإنجليزية" class="card-img-top"
+                alt="اللغة الإنجليزية للثانوية العامة" style="height: 200px; object-fit: cover;">
+              <div class="card-body">
+                <h3 class="card-title fs-4 fw-bold">اللغة الإنجليزية للثانوية العامة</h3>
+                <p class="card-text text-muted mb-2">أ. عمر خالد</p>
+                <p class="card-text mb-4">شرح قواعد اللغة الإنجليزية والمفردات والتعبير للثانوية العامة</p>
+                <div class="d-flex justify-content بين text-muted mb-4">
+                  <div>
+                    <i class="fas fa-video me-1"></i>
+                    <span>25 درس</span>
+                  </div>
+                  <div>
+                    <i class="fas fa-users me-1"></i>
+                    <span>1100 طالب</span>
+                  </div>
+                </div>
+                <a href="course-details.html?id=6" class="btn btn-light w-100">مشاهدة الكورس</a>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="card course-card h-100">
+              <img src="https://placehold.co/600x400/2563eb/FFF?text=التاريخ" class="card-img-top"
+                alt="التاريخ للثانوية العامة" style="height: 200px; object-fit: cover;">
+              <div class="card-body">
+                <h3 class="card-title fs-4 fw-bold">التاريخ للثانوية العامة</h3>
+                <p class="card-text text-muted mb-2">أ. أحمد علي</p>
+                <p class="card-text mb-4">شرح كامل لمنهج التاريخ للثانوية العامة يشمل الأحداث التاريخية الهامة</p>
+                <div class="d-flex justify-content بين text-muted mb-4">
+                  <div>
+                    <i class="fas fa-video me-1"></i>
+                    <span>15 درس</span>
+                  </div>
+                  <div>
+                    <i class="fas fa-users me-1"></i>
+                    <span>900 طالب</span>
+                  </div>
+                </div>
+                <a href="course-details.html?id=7" class="btn btn-light w-100">مشاهدة الكورس</a>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="card course-card h-100">
+              <img src="https://placehold.co/600x400/2563eb/FFF?text=الجغرافيا" class="card-img-top"
+                alt="الجغرافيا للثانوية العامة" style="height: 200px; object-fit: cover;">
+              <div class="card-body">
+                <h3 class="card-title fs-4 fw-bold">الجغرافيا للثانوية العامة</h3>
+                <p class="card-text text-muted mb-2">أ. سارة محمد</p>
+                <p class="card-text mb-4">شرح كامل لمنهج الجغرافيا للثانوية العامة يشمل الخرائط والمناخ</p>
+                <div class="d-flex justify-content بين text-muted mb-4">
+                  <div>
+                    <i class="fas fa-video me-1"></i>
+                    <span>18 درس</span>
+                  </div>
+                  <div>
+                    <i class="fas fa-users me-1"></i>
+                    <span>850 طالب</span>
+                  </div>
+                </div>
+                <a href="course-details.html?id=8" class="btn btn-light w-100">مشاهدة الكورس</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <div class="text-center mt-4">
+        <a href="course-details.html" class="btn btn-primary btn-lg courses-btn-animate">عرض جميع الكورسات</a>
+      </div>
+    </section>
+
+    <!-- Teachers Section with Illustration -->
+    <section class="teachers-section mb-5 animate__animated animate__fadeIn teachers-animate-pop">
+      <h2 class="fs-1 fw-bold text-primary text-center mb-4 teachers-title-animate">أفضل المدرسين</h2>
+      <div class="container">
+        <p class="fs-5 mb-4 text-center teachers-desc-animate">تعرف على نخبة من أفضل المدرسين المتخصصين في مختلف المواد
+          الدراسية.</p>
+        <div class="row g-4 justify-content-center" id="teachers-container">
+          <!-- تحميل المدرسين عبر جافاسكريبت -->
+          <div class="col-md-6 col-lg-4">
+            <div class="card teacher-card text-center h-100">
+              <div class="card-body">
+                <img src="./img/ar.jpg" alt="أ. محمد صلاح" class="teacher-image">
+                <h3 class="card-title fs-5 fw-bold">أ. محمد صلاح</h3>
+                <p class="card-text text-primary">اللغة العربية</p>
+                <p class="card-text">أكثر من 10 سنوات من الخبرة في تدريس اللغة العربية للثانوية العامة.</p>
+                <a href="teacher-details" class="btn btn-light w-100">عرض التفاصيل</a>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="card teacher-card text-center h-100">
+              <div class="card-body">
+                <img src="./img/english_teacher.jpg" alt="أ. انجلشاوي" class="teacher-image">
+                <h3 class="card-title fs-5 fw-bold">أ. انجلشاوي</h3>
+                <p class="card-text text-primary">اللغة الإنجليزية</p>
+                <p class="card-text">أكثر من 8 سنوات من الخبرة في تدريس اللغة الإنجليزية للثانوية العامة.</p>
+                <a href="teacher-details.html?id=5" class="btn btn-light w-100">عرض التفاصيل</a>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="card teacher-card text-center h-100">
+              <div class="card-body">
+                <img src="./img/f.jpg" alt="أ. فرنشاوي" class="teacher-image">
+                <h3 class="card-title fs-5 fw-bold">أ. فرنشاوي</h3>
+                <p class="card-text text-primary">اللغة الفرنسية</p>
+                <p class="card-text">أكثر من 15 سنوات من الخبرة في تدريس اللغة الفرنسية للثانوية العامة.</p>
+                <a href="teacher-details.html?id=2" class="btn btn-light w-100">عرض التفاصيل</a>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="card teacher-card text-center h-100">
+              <div class="card-body">
+                <img src="./img/k.png" alt="د. خالد صقر" class="teacher-image">
+                <h3 class="card-title fs-5 fw-bold">د. خالد صقر</h3>
+                <p class="card-text text-primary">الكيمياء</p>
+                <p class="card-text">أكثر من 20 سنوات من الخبرة في تدريس الكيمياء للثانوية العامة.</p>
+                <a href="teacher-details.html?id=3" class="btn btn-light w-100">عرض التفاصيل</a>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="card teacher-card text-center h-100">
+              <div class="card-body">
+                <img src="./img/mg.jpg" alt="د. محمود مجدي" class="teacher-image">
+                <h3 class="card-title fs-5 fw-bold">د. محمود مجدي</h3>
+                <p class="card-text text-primary">الفيزياء</p>
+                <p class="card-text">أكثر من 12 سنوات من الخبرة في تدريس الفيزياء للثانوية العامة.</p>
+                <a href="teacher-details.html?id=4" class="btn btn-light w-100">عرض التفاصيل</a>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="card teacher-card text-center h-100">
+              <div class="card-body">
+                <img src="./img/biology_teacher.jpg" alt="أ. محمد أيمن" class="teacher-image">
+                <h3 class="card-title fs-5 fw-bold">أ. محمد أيمن</h3>
+                <p class="card-text text-primary">الأحياء</p>
+                <p class="card-text">أكثر من 7 سنوات من الخبرة في تدريس الأحياء للثانوية العامة.</p>
+                <a href="teacher-details.html?id=7" class="btn btn-light w-100">عرض التفاصيل</a>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="card teacher-card text-center h-100">
+              <div class="card-body">
+                <img src="./img/math_teacher.jpg" alt="أ. يلا نفهم" class="teacher-image">
+                <h3 class="card-title fs-5 fw-bold">أ. يلا نفهم</h3>
+                <p class="card-text text-primary">الرياضيات</p>
+                <p class="card-text">أكثر من 10 سنوات من الخبرة في تدريس الرياضيات للثانوية العامة.</p>
+                <a href="teacher-details.html?id=6" class="btn btn-light w-100">عرض التفاصيل</a>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="card teacher-card text-center h-100">
+              <div class="card-body">
+                <img src="./img/history_teacher.jpg" alt="أ. تاريخ وجغرافيا" class="teacher-image">
+                <h3 class="card-title fs-5 fw-bold">أ. تاريخ وجغرافيا</h3>
+                <p class="card-text text-primary">التاريخ والجغرافيا</p>
+                <p class="card-text">أكثر من 9 سنوات من الخبرة في تدريس التاريخ والجغرافيا للثانوية العامة.</p>
+                <a href="teacher-details.html?id=8" class="btn btn-light w-100">عرض التفاصيل</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="text-center mt-4">
+          <a href="teachers.html" class="btn btn-primary btn-lg teachers-btn-animate">عرض جميع المدرسين</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="container mb-5 animate__animated animate__fadeIn cta-section cta-animate-pop">
+      <h1 class="heading cta-title-animate">جاهز للبدء في التعلم؟</h1>
+      <div class="d-flex align-items-center">
+        <div class="flex-grow-1 text-end">
+          <h2 class="fs-3 fw-bold mb-3 cta-desc-animate" style="color:#160b0b;">انضم إلى آلاف الطلاب الذين يستفيدون من منصة
+            Msar التعليمية المجانية.</h2>
+          <p class="fs-5 mb-4 cta-desc2-animate text-dark"> استكشف الكورسات المتاحة وابدأ التعلم الآن.</p>
+          <button class="btn btn-primary btn-lg px-5 cta-btn-animate"
+            onclick="location.href='courses.html'">استكشف الكورسات</button>
+        </div>
+        <img src="./img/pp.png" alt="Ready to Start" class="ms-3 cta-img-animate" style="width: 400px; height: auto;">
+      </div>
+    </section>
+
+    <!-- Testimonials Section (آراء الطلاب مع ستايل عصري واحترافي)-->
+    <section class="container mb-5 testimonials-section">
+      <h2 class="fs-1 fw-bold text-center mb-4">آراء الطلاب</h2>
+      <div class="row g-4 justify-content-center">
+        <div class="col-md-4">
+          <div class="testimonial-card card h-100 text-center">
+            <div class="card-body">
+              <img src="./img/man.png" alt="أحمد" class="testimonial-img mb-3">
+              <p class="testimonial-quote">"منصة رائعة! ساعدتني كثيرًا في فهم المواد الدراسية."</p>
+              <p class="testimonial-name"><strong>- أحمد</strong></p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="testimonial-card card h-100 text-center">
+            <div class="card-body">
+              <img src="./img/women.png" alt="سارة" class="testimonial-img mb-3">
+              <p class="testimonial-quote">"الدروس منظمة وسهلة الفهم. أنصح بها جميع الطلاب."</p>
+              <p class="testimonial-name"><strong>- سارة</strong></p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="testimonial-card card h-100 text-center">
+            <div class="card-body">
+              <img src="./img/man.png" alt="محمد" class="testimonial-img mb-3">
+              <p class="testimonial-quote">"أفضل منصة تعليمية مجانية جربتها!"</p>
+              <p class="testimonial-name"><strong>- محمد</strong></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <style>
+      .testimonials-section {
+        background: linear-gradient(120deg, #f5faff 0%, #e3f0ff 100%);
+        border-radius: 2em;
+        box-shadow: 0 4px 24px #2563eb11;
+        padding: 3em 1.5em;
+        margin-bottom: 3em;
+      }
+
+      .testimonial-card {
+        border-radius: 1.5em;
+        box-shadow: 0 2px 16px #2563eb22;
+        border: none;
+        background: linear-gradient(120deg, #fff 60%, #e3f0ff 100%);
+        position: relative;
+        overflow: hidden;
+        transition: box-shadow 0.25s, transform 0.22s;
+      }
+
+      .testimonial-card:hover {
+        box-shadow: 0 8px 32px #2563eb33;
+        transform: scale(1.05) translateY(-6px) rotate(-1deg);
+      }
+
+      .testimonial-img {
+        width: 80px;
+        height: 80px;
+        object-fit: cover;
+        border-radius: 50%;
+        box-shadow: 0 4px 16px #2563eb22;
+        border: 3px solid #2563eb33;
+        margin-bottom: 1em;
+        background: #fff;
+        transition: box-shadow 0.2s, transform 0.2s, border 0.2s;
+        animation: floatImg 3.5s ease-in-out infinite alternate;
+      }
+
+      .testimonial-card:hover .testimonial-img {
+        box-shadow: 0 8px 32px #2563eb44;
+        border-color: #2563eb;
+        transform: scale(1.12) rotate(-3deg);
+      }
+
+      .testimonial-quote {
+        font-size: 1.18em;
+        color: #2563eb;
+        font-style: italic;
+        margin-bottom: 0.7em;
+        min-height: 60px;
+        line-height: 1.7;
+      }
+
+      .testimonial-name {
+        color: #232946;
+        font-size: 1.1em;
+        font-weight: bold;
+        letter-spacing: 0.5px;
+      }
+
+      @keyframes floatImg {
+        0% {
+          transform: translateY(0) scale(1) rotate(0);
+        }
+
+        50% {
+          transform: translateY(-12px) scale(1.04) rotate(2deg);
+        }
+
+        100% {
+          transform: translateY(0) scale(1) rotate(0);
+        }
+      }
+
+      @media (max-width: 900px) {
+        .testimonials-section {
+          padding: 2em 0.5em;
+        }
+      }
+
+      body.dark-mode .testimonials-section {
+        background: linear-gradient(120deg, #232946 60%, #6366f1 100%);
+        box-shadow: 0 4px 24px #23294633;
+      }
+
+      body.dark-mode .testimonial-card {
+        background: #232946;
+        color: #fff;
+      }
+
+      body.dark-mode .testimonial-quote {
+        color: #a5b4fc;
+      }
+
+      body.dark-mode .testimonial-name {
+        color: #fff;
+      }
+    </style>
+
+    <!-- New Section with Cards -->
+    <section class="container mb-5 animate__animated animate__fadeIn new-section">
+      <h1 class="heading">إزاي <span class="text-primary">مسارك؟</span></h1>
+      <div class="d-flex align-items-center">
+        <div class="flex-grow-1 text-end">
+          <h2 class="fs-3 fw-bold mb-3">ذاكر في اي وقت</h2>
+          <p class="fs-5 mb-4">يعني دلوقتي وفرنالك منافذ لجميع الكورسات المجانيه في مكان واحد
+            تقدر من خلال ضغطه زر واحده توصل الي انت عايزه وابسط يعم</p>
+          <button class="btn btn-primary btn-lg px-5" onclick="location.href='register.html'">
+            ابدا مسارك</button>
+        </div>
+        <img src="./img/x.png" alt="Image" class="ms-3" style="width: 600px; height: auto;">
+      </div>
+    </section>
+  </main>
+
+  <!-- زر واتساب عائم -->
+  <a href="https://wa.me/201101970882" id="whatsapp-float" target="_blank" title="تواصل معنا على واتساب">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+
+  <!-- زر ذكاء اصطناعي عائم -->
+  <a href="#" id="ai-float" title="مساعد الذكاء الاصطناعي" onclick="toggleAIPopup(event)">
+    <i class="fas fa-robot"></i>
+  </a>
+  <!-- نافذة منبثقة للذكاء الاصطناعي -->
+  <div id="ai-popup"
+    style="display:none; position:fixed; bottom:110px; right:30px; z-index:10000; background:#fff; border-radius:1.2rem; box-shadow:0 8px 32px #6366f122; padding:1.5rem 1rem; width:320px; max-width:90vw;">
+    <div style="font-weight:bold; color:#2563eb; margin-bottom:0.7rem;">مساعد الذكاء الاصطناعي</div>
+    <div style="font-size:1rem; color:#232946; margin-bottom:1rem;">كيف يمكنني مساعدتك اليوم؟ (الميزة قيد التطوير)</div>
+    <button onclick="toggleAIPopup(event)"
+      style="background:#2563eb; color:#fff; border:none; border-radius:0.7rem; padding:0.4rem 1.2rem; cursor:pointer;">إغلاق</button>
+  </div>
+  <style>
+    #ai-float {
+      position: fixed;
+      bottom: 30px;
+      right: 100px;
+      z-index: 9999;
+      background: linear-gradient(120deg, #6366f1 60%, #2563eb 100%);
+      color: #fff;
+      border-radius: 50%;
+      width: 60px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      box-shadow: 0 8px 32px #6366f155, 0 2px 8px #6366f133;
+      transition: background 0.3s, transform 0.2s;
+      animation: floatBtn 1.5s infinite alternate, pulseAI 1.7s infinite;
+    }
+
+    #ai-float:hover {
+      background: #232946;
+      transform: scale(1.08) rotate(6deg);
+    }
+
+    @keyframes pulseAI {
+      0% {
+        box-shadow: 0 0 0 0 #6366f144;
+      }
+
+      100% {
+        box-shadow: 0 0 0 16px #6366f111;
+      }
+    }
+  </style>
+  <script>
+    function toggleAIPopup(e) {
+      e.preventDefault();
+      var popup = document.getElementById('ai-popup');
+      popup.style.display = (popup.style.display === 'none' || popup.style.display === '') ? 'block' : 'none';
+    }
+  </script>
+  <!-- نهاية زر الذكاء الاصطناعي -->
+  <!-- نهاية منطقة المصادقة -->
+
+  <!-- Footer -->
+  <footer class="footer-modern py-5 mt-5">
+    <div class="container">
+      <div class="row g-4 align-items-stretch">
+        <div class="col-lg-3 col-md-6 mb-4 mb-lg-0">
+          <h3 class="fs-5 fw-bold mb-3">عن الموقع</h3>
+          <p class="footer-desc mb-3">Masar منصة تعليمية متخصصة في تقديم دروس الثانوية العامة بطريقة مبسطة ومجانية.</p>
+          <div class="d-flex gap-3 social-icons">
+            <a href="#" class="footer-icon" aria-label="فيسبوك"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="footer-icon" aria-label="تويتر"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="footer-icon" aria-label="انستجرام"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="footer-icon" aria-label="يوتيوب"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6 mb-4 mb-lg-0">
+          <h3 class="fs-5 fw-bold mb-3">روابط سريعة</h3>
+          <ul class="list-unstyled footer-links">
+            <li class="mb-2"><a href="index.html">الرئيسية</a></li>
+            <li class="mb-2"><a href="course-details.html">الكورسات</a></li>
+            <li class="mb-2"><a href="teachers.html">المدرسين</a></li>
+            <li class="mb-2"><a href="about.html">عن الموقع</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3 col-md-6 mb-4 mb-lg-0">
+          <h3 class="fs-5 fw-bold mb-3">المواد الدراسية</h3>
+          <ul class="list-unstyled footer-links">
+            <li class="mb-2"><a href="course-details.html">اللغة العربية</a></li>
+            <li class="mb-2"><a href="course-details.html">اللغة الإنجليزية</a></li>
+            <li class="mb-2"><a href="course-details.html">الرياضيات</a></li>
+            <li class="mb-2"><a href="course-details.html">الفيزياء</a></li>
+            <li class="mb-2"><a href="course-details.html">الكيمياء</a></li>
+            <li class="mb-2"><a href="course-details.html">الأحياء</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <h3 class="fs-5 fw-bold mb-3">اتصل بنا</h3>
+          <ul class="list-unstyled footer-contact text-muted mb-3">
+            <li class="mb-2"><i class="fas fa-envelope ms-2"></i>masarteam@gmail.com</li>
+            <li class="mb-2"><i class="fas fa-phone ms-2"></i>+20 1101970882</li>
+            <li class="mb-2"><i class="fas fa-map-marker-alt ms-2"></i>بني سويف - مصر</li>
+          </ul>
+          <div class="newsletter-box mt-3">
+            <h4 class="fs-6 fw-semibold mb-2">اشترك في النشرة البريدية</h4>
+            <div class="input-group">
+              <input type="email" class="form-control newsletter-input" placeholder="أدخل بريدك الإلكتروني">
+              <button class="btn btn-primary newsletter-btn">اشتراك</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="text-center mt-5">
+        <small id="current-year"></small> &copy; Masar. جميع الحقوق محفوظة.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="profile-dropdown.js" defer></script>
+  <!-- Custom JS -->
+  <script src="index.js"></script>
+  <script src="script.js"></script>
+  <script src="dark-mode.js"></script>
+  <script src="https://kit.fontawesome.com/a076d05399.js"></script>
+  <script>
+    // تحديث سنة حقوق النشر تلقائياً
+    document.addEventListener('DOMContentLoaded', function () {
+      const yearSpan = document.getElementById('current-year');
+      if (yearSpan) {
+        yearSpan.textContent = new Date().getFullYear();
+      }
+    });
+
+    // زر عرض المزيد في بطاقات الصفوف
+    function toggleSubjects(btn) {
+      const card = btn.closest('.grade-card');
+      card.classList.toggle('show-more');
+      if (card.classList.contains('show-more')) {
+        btn.innerHTML = 'اذهب إلى تفاصيل <i class="fas fa-arrow-right ms-2"></i>';
+        btn.onclick = function () {
+          // الذهاب إلى صفحة الكورسات للصف المحدد
+          const grade = card.getAttribute('data-grade').replace('grade', '');
+          window.location.href = `course-details.html?grade=${grade}`;
+        };
+      } else {
+        btn.innerHTML = 'عرض المزيد <i class="fas fa-arrow-down ms-2"></i>';
+        btn.onclick = function () { toggleSubjects(btn); };
+      }
+    }
+
+    // تحسين تجربة البحث: عرض نتائج ديناميكية مع دعم الكيبورد
+    const searchInput = document.getElementById('header-search-input');
+    const searchForm = document.getElementById('header-search-form');
+    const searchResults = document.getElementById('header-search-results');
+    const courses = [
+      { title: 'الرياضيات للثانوية العامة', url: 'course-details.html?id=1' },
+      { title: 'الفيزياء للثانوية العامة', url: 'course-details.html?id=2' },
+      { title: 'اللغة العربية للثانوية العامة', url: 'course-details.html?id=3' },
+      { title: 'الكيمياء للثانوية العامة', url: 'course-details.html?id=4' },
+      { title: 'الأحياء للثانوية العامة', url: 'course-details.html?id=5' },
+      { title: 'اللغة الإنجليزية للثانوية العامة', url: 'course-details.html?id=6' },
+      { title: 'التاريخ للثانوية العامة', url: 'course-details.html?id=7' },
+      { title: 'الجغرافيا للثانوية العامة', url: 'course-details.html?id=8' }
+    ];
+    const teachers = [
+      { name: 'أ. محمد صلاح', url: 'teacher-details.html?id=1' },
+      { name: 'أ. انجلشاوي', url: 'teacher-details.html?id=5' },
+      { name: 'أ. حسين الجبلاوي', url: 'teacher-details.html?id=2' },
+      { name: 'د. خالد صقر', url: 'teacher-details.html?id=3' },
+      { name: 'د. محمود مجدي', url: 'teacher-details.html?id=4' },
+      { name: 'د. محمد أيمن', url: 'teacher-details.html?id=7' },
+      { name: 'أ. يلا نفهم', url: 'teacher-details.html?id=6' },
+      { name: 'أ. تاريخ وجغرافيا', url: 'teacher-details.html?id=8' }
+    ];
+    searchInput.addEventListener('input', function () {
+      const query = this.value.trim();
+      if (query.length < 2) {
+        searchResults.style.display = 'none';
+        searchResults.innerHTML = '';
+        return;
+      }
+      let results = '';
+      // بحث في الكورسات
+      courses.forEach(course => {
+        if (course.title.includes(query)) {
+          results += `<a href="${course.url}" class="search-result-item list-group-item list-group-item-action d-flex align-items-center gap-2">
+            <span class='search-result-icon bg-primary bg-gradient text-white d-flex align-items-center justify-content-center'><i class='fas fa-book-open'></i></span>
+            <span class='search-result-title flex-grow-1'>${course.title}</span>
+          </a>`;
+        }
+      });
+      // بحث في المدرسين
+      teachers.forEach(teacher => {
+        if (teacher.name.includes(query)) {
+          results += `<a href="${teacher.url}" class="search-result-item list-group-item list-group-item-action d-flex align-items-center gap-2">
+            <span class='search-result-icon bg-info bg-gradient text-white d-flex align-items-center justify-content-center'><i class='fas fa-chalkboard-teacher'></i></span>
+            <span class='search-result-title flex-grow-1'>${teacher.name}</span>
+          </a>`;
+        }
+      });
+      if (!results) {
+        results = '<div class="list-group-item text-center text-muted">لا توجد نتائج</div>';
+      }
+      searchResults.innerHTML = results;
+      searchResults.style.display = 'block';
+    });
+    // إخفاء النتائج عند فقدان التركيز
+    searchInput.addEventListener('blur', function () {
+      setTimeout(() => { searchResults.style.display = 'none'; }, 200);
+    });
+    // إظهار النتائج عند التركيز إذا كان هناك نتائج
+    searchInput.addEventListener('focus', function () {
+      if (searchResults.innerHTML.trim()) {
+        searchResults.style.display = 'block';
+      }
+    });
+    // دعم التنقل بالكيبورد
+    searchInput.addEventListener('keydown', function (e) {
+      const items = searchResults.querySelectorAll('a');
+      let idx = Array.from(items).findIndex(item => item === document.activeElement);
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        if (items.length) {
+          if (idx < items.length - 1) items[idx + 1].focus();
+          else items[0].focus();
+        }
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        if (items.length) {
+          if (idx > 0) items[idx - 1].focus();
+          else items[items.length - 1].focus();
+        }
+      }
+    });
+    searchForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const first = searchResults.querySelector('a');
+      if (first) first.click();
+    });
+
+    // دالة توليد الدروب داون الاحترافي للملف الشخصي
+    function renderProfileDropdown() {
+      const headerAuthArea = document.getElementById('header-auth-area');
+      if (!headerAuthArea) return;
+      const profile = JSON.parse(localStorage.getItem('studentProfile') || '{}');
+      if (profile && profile.name) {
+        headerAuthArea.innerHTML = `
+          <div class="dropdown profile-dropdown-menu">
+            <a class="d-flex align-items-center gap-2 nav-link dropdown-toggle profile-btn" href="#" id="profileMenu" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              <img src="${profile.avatar || './img/user.png'}" alt="صورة مصغرة" class="rounded-circle border border-2 border-primary shadow profile-img" width="38" height="38" style="object-fit:cover;transition:transform 0.3s;">
+              <span class="fw-bold text-primary">${profile.name}</span>
+              <i class="fas fa-chevron-down text-primary profile-arrow" style="transition:transform 0.3s;"></i>
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end shadow-lg animated-dropdown" aria-labelledby="profileMenu" style="min-width:240px;border-radius:1.2em;overflow:hidden;">
+              <li>
+                <div class="dropdown-item text-center py-3">
+                  <img src="${profile.avatar || './img/user.png'}" alt="صورة حسابي" class="rounded-circle border border-2 border-primary shadow mb-2" width="60" height="60" style="object-fit:cover;">
+                  <div class="fw-bold">${profile.name}</div>
+                  <div class="small text-muted">${profile.email || ''}</div>
+                  <div class="small text-muted">${profile.grade ? 'الصف: ' + profile.grade : ''} ${profile.stream ? ' - الشعبة: ' + profile.stream : ''}</div>
+                  <div class="small text-muted">${profile.phone ? 'الهاتف: ' + profile.phone : ''}</div>
+                </div>
+              </li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item d-flex align-items-center gap-2" href="student-dashboard.html"><i class="fas fa-id-badge text-primary"></i> لوحة التحكم</a></li>
+              <li><a class="dropdown-item d-flex align-items-center gap-2" href="course-details.html"><i class="fas fa-book text-primary"></i> كورساتي</a></li>
+              <li><a class="dropdown-item d-flex align-items-center gap-2" href="quize.html"><i class="fas fa-clipboard-list text-primary"></i> اختباراتي</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item d-flex align-items-center gap-2 text-danger" href="#" id="header-logout-link"><i class="fas fa-sign-out-alt"></i> تسجيل الخروج</a></li>
+            </ul>
+          </div>
+        `;
+        // حركة احترافية للصورة والسهم
+        setTimeout(() => {
+          const btn = document.querySelector('.profile-btn');
+          const img = document.querySelector('.profile-img');
+          const arrow = document.querySelector('.profile-arrow');
+          if (btn && img && arrow) {
+            btn.addEventListener('mouseenter', () => {
+              img.style.transform = 'rotate(8deg) scale(1.08)';
+              arrow.style.transform = 'rotate(180deg)';
+            });
+            btn.addEventListener('mouseleave', () => {
+              img.style.transform = '';
+              arrow.style.transform = '';
+            });
+          }
+        }, 100);
+        // تفعيل تسجيل الخروج
+        document.getElementById('header-logout-link').onclick = function (e) {
+          e.preventDefault();
+          if (confirm('هل تريد تسجيل الخروج؟')) {
+            localStorage.removeItem('studentProfile');
+            localStorage.removeItem('userName');
+            localStorage.removeItem('userEmail');
+            window.location.href = 'login.html';
+          }
+        };
+      } else {
+        headerAuthArea.innerHTML = `
+          <button class="btn btn-outline-primary me-2" id="login-btn" onclick="location.href='login.html'">تسجيل الدخول</button>
+          <button class="btn btn-primary" id="register-btn" onclick="location.href='register.html'">إنشاء حساب</button>
+        `;
+      }
+    }
+    // تحديث الدروب داون عند تحميل الصفحة وأي تغيير في بيانات المستخدم
+    window.addEventListener('DOMContentLoaded', renderProfileDropdown);
+    window.addEventListener('storage', function (e) {
+      if (e.key === 'studentProfile') renderProfileDropdown();
+    });
+
+    // فيتشر: زر واتساب عائم يظهر فقط عند النزول قليلاً في الصفحة
+    window.addEventListener('scroll', function () {
+      const btn = document.getElementById('whatsapp-float');
+      if (!btn) return;
+      if (window.scrollY > 120) btn.style.display = 'flex';
+      else btn.style.display = 'none';
+    });
+    document.addEventListener('DOMContentLoaded', function () {
+      const btn = document.getElementById('whatsapp-float');
+      if (btn) btn.style.display = 'none';
+    });
+
+    // تحسين تجربة الدروب داون: تحديد العنصر عند المرور بالكيبورد
+    setTimeout(() => {
+      const dropdown = document.querySelector('.profile-dropdown-menu .dropdown-menu');
+      if (dropdown) {
+        let items = dropdown.querySelectorAll('.dropdown-item');
+        items.forEach(item => {
+          item.addEventListener('mouseenter', function () {
+            items.forEach(i => i.classList.remove('selected'));
+            this.classList.add('selected');
+          });
+          item.addEventListener('mouseleave', function () {
+            this.classList.remove('selected');
+          });
+        });
+        dropdown.addEventListener('keydown', function (e) {
+          let idx = Array.from(items).findIndex(i => i.classList.contains('selected'));
+          if (e.key === 'ArrowDown') {
+            e.preventDefault();
+            if (idx < items.length - 1) items[idx + 1].focus();
+            else items[0].focus();
+          } else if (e.key === 'ArrowUp') {
+            e.preventDefault();
+            if (idx > 0) items[idx - 1].focus();
+            else items[items.length - 1].focus();
+          }
+        });
+      }
+    }, 800);
+
+    // تحقق من تسجيل الدخول (يمكنك تعطيله إذا كانت الصفحة عامة)
+    // const profile = localStorage.getItem('studentProfile');
+    // if (!profile) {
+    //   window.location.href = 'login.html';
+    // }
+  </script>
+  <style>
+    /* تحسين الدروب داون الاحترافي للملف الشخصي */
+    .profile-dropdown-menu .dropdown-menu {
+      border-radius: 1.2em;
+      box-shadow: 0 8px 32px #2563eb22, 0 1.5px 8px #2563eb11;
+      animation: fadeDropdown 0.35s cubic-bezier(.4, 2, .6, 1);
+    }
+
+    @keyframes fadeDropdown {
+      from {
+        opacity: 0;
+        transform: translateY(-18px) scale(0.98);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .profile-btn {
+      border: none;
+      background: none;
+      outline: none;
+      box-shadow: none;
+      transition: background 0.2s;
+      border-radius: 2em;
+      padding: 0.2em 0.7em 0.2em 0.7em;
+    }
+
+    .profile-btn:hover,
+    .profile-btn:focus {
+      background: #f0f6ff;
+    }
+
+    body.dark-mode .profile-btn:hover,
+    body.dark-mode .profile-btn:focus {
+      background: #232946;
+    }
+
+    .profile-img {
+      box-shadow: 0 2px 8px #2563eb22;
+      transition: transform 0.3s;
+    }
+
+    .profile-arrow {
+      transition: transform 0.3s;
+    }
+
+    .animated-dropdown {
+      animation: fadeDropdown 0.35s cubic-bezier(.4, 2, .6, 1);
+    }
+  </style>
+
+  <!-- منطقة المصادقة: سيتم استبدالها بالدروب داون بعد تسجيل الدخول -->
+  <!-- sidebar authentication removed; using profile dropdown menu -->
+  <!-- نهاية منطقة المصادقة -->
+
+  <!-- سكشن شات بوت الذكاء الاصطناعي الاحترافي -->
+  <a href="#" id="ai-chat-float" title="مساعد الذكاء الاصطناعي" onclick="toggleAIChat(event)">
+    <i class="fas fa-robot"></i>
+  </a>
+  <div id="ai-chat-popup"
+    style="display:none; position:fixed; bottom:110px; right:30px; z-index:10000; background:#fff; border-radius:1.2rem; box-shadow:0 8px 32px #6366f122; padding:1.5rem 1rem; width:350px; max-width:90vw;">
+    <div style="font-weight:bold; color:#2563eb; margin-bottom:0.7rem; font-size:1.2em;">مساعد الذكاء الاصطناعي لمسار
+    </div>
+    <div id="ai-chat-messages"
+      style="height:220px; overflow-y:auto; background:#f8fafc; border-radius:0.8em; padding:0.7em; margin-bottom:1em; font-size:1em; color:#232946;">
+      <div class="ai-message"
+        style="margin-bottom:0.7em; background:#e0e7ff; border-radius:0.8em; padding:0.6em 1em; color:#2563eb; max-width:85%;">
+        👋 مرحبًا بك في منصة مسار! كيف يمكنني مساعدتك اليوم؟<br><span style='font-size:0.9em;color:#6366f1;'>مثال: "كيف
+          أبدأ؟"، "اقترح لي كورسات فيزياء"، "كيف أجد كورساتي؟"</span></div>
+    </div>
+    <form id="ai-chat-form" style="display:flex; gap:0.5em;">
+      <input type="text" id="ai-chat-input" class="form-control" placeholder="اكتب سؤالك..."
+        style="flex:1; border-radius:2em;">
+      <button type="submit" class="btn btn-primary" style="border-radius:2em; padding:0.4em 1.2em;">إرسال</button>
+    </form>
+  </div>
+  <style>
+    #ai-chat-float {
+      position: fixed;
+      bottom: 30px;
+      right: 100px;
+      z-index: 9999;
+      background: linear-gradient(120deg, #6366f1 60%, #2563eb 100%);
+      color: #fff;
+      border-radius: 50%;
+      width: 60px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      box-shadow: 0 8px 32px #6366f155, 0 2px 8px #6366f133;
+      transition: background 0.3s, transform 0.2s;
+      animation: floatBtn 1.5s infinite alternate, pulseAI 1.7s infinite;
+    }
+
+    #ai-chat-float:hover {
+      background: #232946;
+      transform: scale(1.08) rotate(6deg);
+    }
+
+    #ai-chat-popup .ai-message {
+      background: #e0e7ff;
+      color: #2563eb;
+      border-radius: 0.8em;
+      padding: 0.6em 1em;
+      margin-bottom: 0.7em;
+      max-width: 85%;
+    }
+
+    #ai-chat-popup .user-message {
+      background: #2563eb;
+      color: #fff;
+      border-radius: 0.8em;
+      padding: 0.6em 1em;
+      margin-bottom: 0.7em;
+      margin-right: 0;
+      margin-left: auto;
+      max-width: 85%;
+      text-align: right;
+    }
+  </style>
+  <script>
+    function toggleAIChat(e) {
+      e.preventDefault();
+      var popup = document.getElementById('ai-chat-popup');
+      popup.style.display = (popup.style.display === 'none' || popup.style.display === '') ? 'block' : 'none';
+    }
+    document.addEventListener('DOMContentLoaded', function () {
+      const form = document.getElementById('ai-chat-form');
+      const input = document.getElementById('ai-chat-input');
+      const messages = document.getElementById('ai-chat-messages');
+      if (form && input && messages) {
+        form.onsubmit = function (e) {
+          e.preventDefault();
+          const userMsg = input.value.trim();
+          if (!userMsg) return;
+          messages.innerHTML += `<div class='user-message'>${userMsg}</div>`;
+          messages.scrollTop = messages.scrollHeight;
+          input.value = '';
+          setTimeout(() => {
+            messages.innerHTML += `<div class='ai-message'>${getAIReply(userMsg)}</div>`;
+            messages.scrollTop = messages.scrollHeight;
+          }, 600);
+        };
+      }
+    });
+    function getAIReply(msg) {
+      msg = msg.toLowerCase();
+      if (msg.includes('كيف أبدأ') || msg.includes('ابدا'))
+        return 'لبدء التعلم، اختر الصف والشعبة من الصفحة الرئيسية ثم استعرض الكورسات واضغط على "ابدأ التعلم الآن".';
+      if (msg.includes('كورسات') && msg.includes('فيزياء'))
+        return 'لدينا كورسات فيزياء لجميع الصفوف! يمكنك تصفحها من قسم الكورسات أو البحث عنها مباشرة.';
+      if (msg.includes('كورساتي') || msg.includes('دروسي'))
+        return 'يمكنك الوصول إلى كورساتك من لوحة التحكم بعد تسجيل الدخول.';
+      if (msg.includes('تواصل') || msg.includes('دعم'))
+        return 'للتواصل مع الدعم، استخدم زر الواتساب العائم أو صفحة اتصل بنا.';
+      if (msg.includes('اقتراح'))
+        return 'أنصحك بكورس الرياضيات أو الفيزياء حسب مستواك الدراسي. هل ترغب في اقتراحات مخصصة؟';
+      if (msg.includes('امتحان') || msg.includes('اختبار'))
+        return 'يمكنك تجربة الاختبارات التفاعلية من قسم "اختبارات" في الموقع.';
+      if (msg.includes('شكر') || msg.includes('شكرا'))
+        return 'العفو! أنا هنا لمساعدتك دائمًا.';
+      return 'سعيد بمساعدتك! يمكنك سؤالي عن الكورسات، كيفية البدء، أو أي شيء يخص منصة مسار.';
+    }
+  </script>
+  <!-- نهاية سكشن شات بوت الذكاء الاصطناعي -->
+</body>
+
+</html>

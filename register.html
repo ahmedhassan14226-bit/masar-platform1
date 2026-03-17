@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>إنشاء حساب - منصة الكورسات التعليمية</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="dark-mode.css">
+</head>
+
+<body>
+  <!-- Header موحد -->
+  <header class="navbar navbar-expand-lg navbar-light custom-navbar sticky-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold text-primary" href="index.html">
+        <img src="./img/logo.png" alt="Msar Logo">Masar
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="index.html">الرئيسية</a></li>
+          <li class="nav-item"><a class="nav-link" href="course-details.html">الكورسات</a></li>
+          <li class="nav-item"><a class="nav-link" href="teachers.html">المدرسين</a></li>
+          <li class="nav-item"><a class="nav-link" href="quize.html">اختبارات</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">عن الموقع</a></li>
+          <!-- أيقونة المهام منفصلة للموبايل فقط -->
+          <li class="nav-item dropdown d-md-none">
+            <a class="nav-link position-relative" href="#" id="tasksMenu" role="button" data-bs-toggle="dropdown"
+              aria-expanded="false" title="المهام">
+              <i class="fas fa-tasks fa-lg"></i>
+              <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
+                id="tasks-badge" style="font-size:0.7em;display:none;">0</span>
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="tasksMenu" style="min-width: 320px;">
+              <li class="dropdown-header fw-bold text-primary"><i class="fas fa-tasks me-2"></i>مهامي</li>
+              <li>
+                <hr class="dropdown-divider">
+              </li>
+              <li>
+                <div id="tasks-list" style="max-height:220px;overflow-y:auto;"></div>
+              </li>
+              <li>
+                <hr class="dropdown-divider">
+              </li>
+              <li>
+                <button class="dropdown-item text-center text-success" id="add-task-btn"><i class="fas fa-plus"></i>
+                  إضافة مهمة جديدة</button>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <button id="theme-toggle" class="theme-toggle ms-2">
+              <i class="fas fa-moon"></i>
+            </button>
+          </li>
+        </ul>
+        <div class="d-flex align-items-center" id="header-auth-area">
+          <!-- سيتم توليد الدروب داون الخاص بالملف الشخصي هنا تلقائياً -->
+        </div>
+        <script src="student-dashboard.js"></script>
+        <script>
+          // كود تفعيل القائمة الاحترافية للملف الشخصي (نفس كود student-dashboard.html)
+        </script>
+      </div>
+    </div>
+  </header>
+  <!-- Main Content -->
+  <main class="container my-5">
+    <div class="row justify-content-center align-items-center">
+      <div class="col-md-6">
+        <div class="card animate__animated animate__fadeIn animated-card"
+          style="border-radius:2em;box-shadow:0 8px 32px #2563eb22;overflow:hidden;">
+          <div class="card-body p-5">
+            <h2 class="card-title text-center mb-4 fw-bold text-primary">إنشاء حساب جديد</h2>
+            <form id="register-form">
+              <div class="mb-3">
+                <label for="name" class="form-label">الاسم الكامل</label>
+                <input type="text" class="form-control" id="name" placeholder="أدخل اسمك الكامل" required>
+              </div>
+              <div class="mb-3">
+                <label for="email" class="form-label">البريد الإلكتروني</label>
+                <input type="email" class="form-control" id="email" placeholder="أدخل بريدك الإلكتروني" required>
+              </div>
+              <div class="mb-3">
+                <label for="password" class="form-label">كلمة المرور</label>
+                <input type="password" class="form-control" id="password" placeholder="أدخل كلمة المرور" required>
+              </div>
+              <div class="mb-3">
+                <label for="confirm-password" class="form-label">تأكيد كلمة المرور</label>
+                <input type="password" class="form-control" id="confirm-password" placeholder="أعد إدخال كلمة المرور"
+                  required>
+              </div>
+              <div class="mb-3">
+                <label for="grade" class="form-label">الصف الدراسي</label>
+                <select class="form-select" id="grade" required>
+                  <option value="">اختر الصف</option>
+                  <option value="1">أولى ثانوي</option>
+                  <option value="2">ثانية ثانوي</option>
+                  <option value="3">ثالثة ثانوي</option>
+                </select>
+              </div>
+              <div class="mb-3">
+                <label for="stream" class="form-label">الشعبة</label>
+                <select class="form-select" id="stream" required>
+                  <option value="">اختر الشعبة</option>
+                  <option value="science">علمي</option>
+                  <option value="literature">أدبي</option>
+                  <option value="math">رياضة</option>
+                </select>
+              </div>
+              <div class="mb-3">
+                <label for="phone" class="form-label">رقم الهاتف (اختياري)</label>
+                <input type="tel" class="form-control" id="phone" placeholder="أدخل رقم هاتفك">
+              </div>
+              <div class="mb-3">
+                <label for="avatar" class="form-label">صورة الحساب (اختياري)</label>
+                <input type="file" class="form-control" id="avatar" accept="image/*">
+                <img id="avatar-preview" src="#" alt="معاينة الصورة"
+                  class="rounded-circle border border-2 border-primary shadow-sm profile-img avatar-preview"
+                  width="100" height="100" style="object-fit:cover;display:none;">
+              </div>
+              <div class="form-check mb-3">
+                <input class="form-check-input" type="checkbox" value="1" id="terms" required>
+                <label class="form-check-label" for="terms">
+                  أوافق على <a href="terms.html" class="text-primary">الشروط والأحكام</a>
+                </label>
+              </div>
+              <div class="mb-3 text-center">
+                <div class="g-recaptcha d-inline-block" data-sitekey="6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI"></div>
+              </div>
+              <div class="d-grid">
+                <button type="submit" class="btn btn-primary btn-lg shadow">إنشاء حساب</button>
+              </div>
+            </form>
+            <div class="text-center mt-3">
+              <a href="login.html" class="text-decoration-none">لديك حساب بالفعل؟ <span
+                  class="fw-bold text-primary">تسجيل الدخول</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 text-center d-none d-md-block">
+        <img src="./img/sign.png" alt="Register Image" class="img-fluid animated-card"
+          style="width: 520px;max-width:100%;border-radius:2em;box-shadow:0 8px 32px #2563eb22;animation: popImg 1.1s cubic-bezier(.4,2,.6,1);">
+      </div>
+    </div>
+  </main>
+  <style>
+    .animated-card {
+      opacity: 0;
+      animation: fadeUpCard 0.7s cubic-bezier(.4, 2, .6, 1);
+      animation-fill-mode: forwards;
+    }
+
+    .animated-card.animated-visible {
+      opacity: 1 !important;
+    }
+
+    @keyframes fadeUpCard {
+      from {
+        opacity: 0;
+        transform: translateY(40px) scale(0.97);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes popImg {
+      0% {
+        transform: scale(0.8) rotate(-3deg);
+        opacity: 0;
+      }
+
+      60% {
+        transform: scale(1.08) rotate(2deg);
+        opacity: 1;
+      }
+
+      100% {
+        transform: scale(1) rotate(0);
+        opacity: 1;
+      }
+    }
+
+    .card-body {
+      background: linear-gradient(120deg, #f0f6ff 60%, #e0e7ff 100%);
+      border-radius: 2em;
+    }
+
+    body.dark-mode .card-body {
+      background: linear-gradient(120deg, #232946 60%, #1a1a2e 100%);
+    }
+
+    .form-label {
+      font-weight: bold;
+      color: #1746a2;
+    }
+
+    .form-control,
+    .form-select {
+      border-radius: 1em;
+      box-shadow: 0 1px 4px #2563eb11;
+    }
+
+    .btn-primary {
+      border-radius: 1em;
+      font-weight: bold;
+      box-shadow: 0 2px 8px #2563eb22;
+    }
+
+    .btn-primary:hover {
+      background: #1746a2;
+    }
+
+    .form-check-label a {
+      text-decoration: underline;
+    }
+
+    .avatar-preview {
+      width: 100px;
+      height: 100px;
+      object-fit: cover;
+      border-radius: 50%;
+      margin-top: .5rem;
+      display: none;
+    }
+  </style>
+  <script>
+    // تفعيل انميشن الكروت
+    document.addEventListener('DOMContentLoaded', function () {
+      document.querySelectorAll('.animated-card').forEach((card, i) => {
+        card.style.animationDelay = (0.12 * i) + 's';
+        card.addEventListener('animationend', function () {
+          card.classList.add('animated-visible');
+        });
+      });
+    });
+  </script>
+  <!-- Footer موحد -->
+  <footer class="footer-modern py-5 mt-5">
+    <div class="container">
+      <div class="row g-4 align-items-stretch">
+        <div class="col-lg-3 col-md-6 mb-4 mb-lg-0">
+          <h3 class="fs-5 fw-bold mb-3">عن الموقع</h3>
+          <p class="footer-desc mb-3">Masar منصة تعليمية متخصصة في تقديم دروس الثانوية العامة بطريقة مبسطة ومجانية.</p>
+          <div class="d-flex gap-3 social-icons">
+            <a href="#" class="footer-icon" aria-label="فيسبوك"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="footer-icon" aria-label="تويتر"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="footer-icon" aria-label="انستجرام"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="footer-icon" aria-label="يوتيوب"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6 mb-4 mb-lg-0">
+          <h3 class="fs-5 fw-bold mb-3">روابط سريعة</h3>
+          <ul class="list-unstyled footer-links">
+            <li class="mb-2"><a href="index.html">الرئيسية</a></li>
+            <li class="mb-2"><a href="course-details.html">الكورسات</a></li>
+            <li class="mb-2"><a href="teachers.html">المدرسين</a></li>
+            <li class="mb-2"><a href="about.html">عن الموقع</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3 col-md-6 mb-4 mb-lg-0">
+          <h3 class="fs-5 fw-bold mb-3">المواد الدراسية</h3>
+          <ul class="list-unstyled footer-links">
+            <li class="mb-2"><a href="course-details.html">اللغة العربية</a></li>
+            <li class="mb-2"><a href="course-details.html">اللغة الإنجليزية</a></li>
+            <li class="mb-2"><a href="course-details.html">الرياضيات</a></li>
+            <li class="mb-2"><a href="course-details.html">الفيزياء</a></li>
+            <li class="mb-2"><a href="course-details.html">الكيمياء</a></li>
+            <li class="mb-2"><a href="course-details.html">الأحياء</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <h3 class="fs-5 fw-bold mb-3">اتصل بنا</h3>
+          <ul class="list-unstyled footer-contact text-muted mb-3">
+            <li class="mb-2"><i class="fas fa-envelope ms-2"></i>masarteam@gmail.com</li>
+            <li class="mb-2"><i class="fas fa-phone ms-2"></i>+20 1101970882</li>
+            <li class="mb-2"><i class="fas fa-map-marker-alt ms-2"></i>بني سويف - مصر</li>
+          </ul>
+          <div class="newsletter-box mt-3">
+            <h4 class="fs-6 fw-semibold mb-2">اشترك في النشرة البريدية</h4>
+            <div class="input-group">
+              <input type="email" class="form-control newsletter-input" placeholder="أدخل بريدك الإلكتروني">
+              <button class="btn btn-primary newsletter-btn">اشتراك</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="text-center mt-5">
+        <small id="current-year"></small> &copy; Masar. جميع الحقوق محفوظة.
+      </div>
+    </div>
+  </footer>
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Custom JS -->
+  <script src="dark-mode.js"></script>
+  <script src="profile-dropdown.js" defer></script>
+  <script src="register.js"></script>
+  <!-- Toast Container for notifications -->
+  <div aria-live="polite" aria-atomic="true" class="position-fixed top-0 end-0 p-3" style="z-index: 2000;">
+    <div id="register-toast" class="toast align-items-center text-bg-primary border-0" role="alert"
+      aria-live="assertive" aria-atomic="true">
+      <div class="d-flex">
+        <div class="toast-body" id="register-toast-body">
+          <!-- سيتم تعبئة الرسالة هنا -->
+        </div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"
+          aria-label="Close"></button>
+      </div>
+    </div>
+  </div>
+ 
+  </div>
+  <script>
+    function showRegisterToast(message, type = 'primary') {
+      const toast = document.getElementById('register-toast');
+      const toastBody = document.getElementById('register-toast-body');
+      toast.className = `toast align-items-center text-bg-${type} border-0`;
+      toastBody.textContent = message;
+      const bsToast = new bootstrap.Toast(toast);
+      bsToast.show();
+    }
+    function showRegisterLoader(show = true) {
+      document.getElementById('register-loader').style.display = show ? 'flex' : 'none';
+    }
+  </script>
+  <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+</body>
+
+</html>

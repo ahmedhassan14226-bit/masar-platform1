@@ -1,0 +1,59 @@
+-- Enhanced Database Schema for Masar Platform
+
+-- Use and create database
+CREATE DATABASE IF NOT EXISTS `masar_db` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE `masar_db`;
+
+-- Drop existing tables if needed
+DROP TABLE IF EXISTS `comments`, `downloads`, `courses`, `users`;
+
+-- إنشاء جدول المستخدمين
+CREATE TABLE `users` (
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  `name` VARCHAR(100) NOT NULL,
+  `email` VARCHAR(150) NOT NULL UNIQUE,
+  `password` VARCHAR(255) NOT NULL,
+  `role` ENUM('student','admin','teacher') NOT NULL DEFAULT 'student',
+  `grade` TINYINT UNSIGNED DEFAULT NULL,
+  `stream` VARCHAR(50) DEFAULT NULL,
+  `phone` VARCHAR(20) DEFAULT NULL,
+  `avatar` VARCHAR(255) DEFAULT NULL,
+  `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  `last_login` DATETIME NULL,
+  `is_logged_in` TINYINT(1) NOT NULL DEFAULT 0
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- إنشاء جدول الكورسات (اختياري)
+CREATE TABLE `courses` (
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  `title` VARCHAR(255) NOT NULL,
+  `description` TEXT,
+  `file_path` VARCHAR(255),
+  `teacher_id` INT UNSIGNED,
+  `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  FOREIGN KEY (`teacher_id`) REFERENCES `users`(`id`) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- إنشاء جدول التحميلات (اختياري)
+CREATE TABLE `downloads` (
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  `user_id` INT UNSIGNED,
+  `course_id` INT UNSIGNED,
+  `download_date` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (`user_id`) REFERENCES `users`(`id`) ON DELETE CASCADE,
+  FOREIGN KEY (`course_id`) REFERENCES `courses`(`id`) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+-- إنشاء جدول التعليقات (اختياري)
+CREATE TABLE `comments` (
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  `course_id` INT UNSIGNED,
+  `user_id` INT UNSIGNED,
+  `comment` TEXT NOT NULL,
+  `rating` TINYINT UNSIGNED CHECK (`rating` BETWEEN 1 AND 5),
+  `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (`course_id`) REFERENCES `courses`(`id`) ON DELETE CASCADE,
+  FOREIGN KEY (`user_id`) REFERENCES `users`(`id`) ON DELETE CASCADE
+) ENGINE=InnoDB;

@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تفاصيل الكورس - منصة الكورسات التعليمية</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="dark-mode.css">
+    <!-- إضافة مكتبة الخطوط -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+
+    <!-- تحسين النصوص باستخدام الخط الجديد -->
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+        }
+
+        /* كارد الدروس في صفحة الكورسات - تصميم عصري واحترافي مع انميشن */
+        .card.course-card {
+            border-radius: 1.7rem;
+            box-shadow: 0 4px 24px #2563eb13;
+            border: none;
+            overflow: hidden;
+            background: linear-gradient(135deg, #f8fafc 80%, #e0e7ff 100%);
+            transition: box-shadow 0.3s, transform 0.3s, background 0.3s;
+            position: relative;
+            animation: fadeInUp 0.9s cubic-bezier(.39, .575, .56, 1) both;
+        }
+
+        .card.course-card:hover {
+            box-shadow: 0 8px 32px #6366f144;
+            transform: translateY(-6px) scale(1.025);
+            background: linear-gradient(120deg, #6366f1 60%, #2563eb 100%);
+        }
+
+        .card.course-card .card-img {
+            border-radius: 0 0 1.2rem 1.2rem;
+            object-fit: cover;
+            height: 200px;
+            transition: filter 0.3s, transform 0.3s;
+        }
+
+        .card.course-card:hover .card-img {
+            filter: brightness(0.93) drop-shadow(0 0 12px #6366f144);
+            transform: scale(1.04) rotate(-1deg);
+        }
+
+        .card.course-card .card-title {
+            color: #2563eb;
+            font-weight: bold;
+            font-size: 1.15em;
+            margin-bottom: 1rem;
+            transition: color 0.3s;
+        }
+
+        .card.course-card:hover .card-title {
+            color: #fff;
+        }
+
+        .card.course-card .btn-primary {
+            border-radius: 1.2rem;
+            font-weight: bold;
+            background: linear-gradient(90deg, #2563eb 60%, #6366f1 100%);
+            border: none;
+            box-shadow: 0 2px 8px #2563eb11;
+            transition: background 0.3s, color 0.3s, box-shadow 0.3s, padding-right 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card.course-card .btn-primary::after {
+            content: '\f144';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            left: 1.2rem;
+            top: 50%;
+            transform: translateY(-50%) translateX(-8px);
+            opacity: 0;
+            color: #fff;
+            font-size: 1.1em;
+            transition: opacity 0.3s, transform 0.3s;
+        }
+
+        .card.course-card .btn-primary:hover {
+            background: linear-gradient(90deg, #6366f1 60%, #2563eb 100%);
+            color: #fff;
+            box-shadow: 0 4px 16px #6366f144;
+            padding-right: 2.2rem;
+        }
+
+        .card.course-card .btn-primary:hover::after {
+            opacity: 1;
+            transform: translateY(-50%) translateX(0);
+        }
+
+        /* الوضع الليلي */
+        body.dark-mode .card.course-card {
+            background: linear-gradient(135deg, #232946 80%, #1a1a2e 100%);
+            box-shadow: 0 4px 24px #23294655;
+        }
+
+        body.dark-mode .card.course-card .card-title {
+            color: #a5b4fc;
+        }
+
+        body.dark-mode .card.course-card:hover .card-title {
+            color: #fff;
+        }
+
+        body.dark-mode .card.course-card .btn-primary {
+            background: linear-gradient(90deg, #6366f1 60%, #232946 100%);
+            color: #fff;
+        }
+
+        body.dark-mode .card.course-card .btn-primary:hover {
+            background: linear-gradient(90deg, #232946 60%, #6366f1 100%);
+            color: #fff;
+        }
+
+        body.dark-mode .card.course-card .btn-primary::after {
+            color: #a5b4fc;
+        }
+
+        /* الوضع الليلي - خلفية داكنة لأقسام المواد */
+        body.dark-mode #courses-list section {
+            background: linear-gradient(120deg, #181a2a 0%, #232946 100%) !important;
+            color: #fff;
+            border-radius: 1.7rem;
+            padding: 1.5rem;
+            transition: background 0.4s, color 0.4s;
+        }
+    </style>
+
+    <!-- إضافة تأثيرات متحركة -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="navbar navbar-expand-lg navbar-light custom-navbar sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-primary" href="index.html">
+                <img src="./img/logo.png" alt="Msar Logo">Masar
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link " href="index.html">الرئيسية</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="course-details.html">الكورسات</a></li>
+                    <li class="nav-item"><a class="nav-link" href="teachers.html">المدرسين</a></li>
+                    <li class="nav-item"><a class="nav-link" href="quize.html">اختبارات</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">عن الموقع</a></li>
+
+                    <!-- أيقونة المهام منفصلة للموبايل فقط -->
+                    <li class="nav-item dropdown d-md-none">
+                        <a class="nav-link position-relative" href="#" id="tasksMenu" role="button"
+                            data-bs-toggle="dropdown" aria-expanded="false" title="المهام">
+                            <i class="fas fa-tasks fa-lg"></i>
+                            <span
+                                class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
+                                id="tasks-badge" style="font-size:0.7em;display:none;">0</span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="tasksMenu"
+                            style="min-width: 320px;">
+                            <li class="dropdown-header fw-bold text-primary"><i class="fas fa-tasks me-2"></i>مهامي</li>
+                            <li>
+                                <hr class="dropdown-divider">
+                            </li>
+                            <li>
+                                <div id="tasks-list" style="max-height:220px;overflow-y:auto;">
+                                    <!-- المهام ستظهر هنا -->
+                                </div>
+                            </li>
+                            <li>
+                                <hr class="dropdown-divider">
+                            </li>
+                            <li>
+                                <button class="dropdown-item text-center text-success" id="add-task-btn"><i
+                                        class="fas fa-plus"></i> إضافة مهمة جديدة</button>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <button id="theme-toggle" class="theme-toggle ms-2">
+                            <i class="fas fa-moon"></i>
+                        </button>
+                    </li>
+                </ul>
+                <!-- زر بحث احترافي في الهيدر -->
+                <form class="d-flex me-3" role="search" id="header-search-form" autocomplete="off">
+                    <input class="form-control me-2" type="search" id="header-search-input"
+                        placeholder="ابحث عن كورس أو مدرس..." aria-label="بحث" autocomplete="off">
+                    <button class="btn btn-outline-primary" type="submit"><i class="fas fa-search"></i></button>
+                    <div id="header-search-results" class="list-group position-absolute w-100"
+                        style="z-index:9999;top:100%;right:0;display:none"></div>
+                </form>
+                <div class="d-flex align-items-center" id="header-auth-area">
+                    <!-- سيتم توليد الدروب داون الخاص بالملف الشخصي هنا تلقائيًا -->
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- شرح الصفحة + صورة احترافية + فيتشرز مميزة -->
+    <div class="about-section animate__animated animate__fadeInDown">
+        <div class="about-text">
+            <h2 class="fw-bold mb-3 text-primary">الكورسات</h2>
+            <p class="lead mb-4 text-dark-emphasis"> جميع الكورسات المتاحة في منصة <span
+                    class="fw-bold text-primary">Masar</span> مرتبة حسب المواد والمراحل الدراسية، مع إمكانية تصفح الدروس
+                ومشاهدة الشروحات بالفيديو مجاناً وبجودة عالية. هدفنا تسهيل التعلم وتقديم محتوى تعليمي احترافي لجميع
+                الطلاب.</p>
+            <ul class="list-unstyled mb-4">
+                <li class="mb-2"><i class="fas fa-check-circle text-success ms-2"></i> تصفح الكورسات حسب المادة والصف
+                    الدراسي</li>
+                <li class="mb-2"><i class="fas fa-check-circle text-success ms-2"></i> مشاهدة فيديوهات تعليمية عالية
+                    الجودة</li>
+                <li class="mb-2"><i class="fas fa-check-circle text-success ms-2"></i> اختبارات تفاعلية وشهادات إتمام
+                </li>
+            </ul>
+            <a href="#courses-list"
+                class="btn btn-outline-primary btn-lg animate__animated animate__pulse animate__infinite">ابدأ التصفح
+                الآن <i class="fas fa-arrow-down me-2"></i></a>
+        </div>
+        <img src="img/teacher.png" alt="معلمين منصة مسار" class="img-fluid">
+    </div>
+
+    <!-- نهاية منطقة المصادقة -->
+
+    <main class="container py-5" id="courses-list">
+        <div class="mb-4 animate__animated animate__fadeIn">
+            <a href="index.html" class="text-decoration-none text-primary">
+                <i class="fas fa-arrow-right me-1"></i> العودة إلى الصفحة الرئيسية
+            </a>
+        </div>
+        <h1 class="text-center mb-4 animate__animated animate__fadeIn">الكورسات المتاحة</h1>
+
+        <!-- فلاتر الصف الدراسي والمادة -->
+        <section class="container mb-4 animate__animated animate__fadeIn">
+            <div class="row justify-content-center align-items-center g-3">
+                <div class="col-md-4">
+                    <label for="filter-grade" class="form-label fw-semibold">اختر الصف الدراسي</label>
+                    <select id="filter-grade" class="form-select rounded-3 shadow-sm">
+                        <option value="all">كل الصفوف</option>
+                        <option value="1">أولى ثانوي</option>
+                        <option value="2">ثانية ثانوي</option>
+                        <option value="3">ثالثة ثانوي</option>
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <label for="filter-subject" class="form-label fw-semibold">اختر المادة</label>
+                    <select id="filter-subject" class="form-select rounded-3 shadow-sm">
+                        <option value="all">كل المواد</option>
+                        <option value="arabic">اللغة العربية</option>
+                        <option value="english">اللغة الإنجليزية</option>
+                        <option value="math">الرياضيات</option>
+                        <option value="physics">الفيزياء</option>
+                        <option value="chemistry">الكيمياء</option>
+                        <option value="biology">الأحياء</option>
+                        <option value="history">التاريخ</option>
+                        <option value="geography">الجغرافيا</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+        <script>
+            document.addEventListener('DOMContentLoaded', function () {
+                const gradeSelect = document.getElementById('filter-grade');
+                const subjectSelect = document.getElementById('filter-subject');
+                const courseSections = document.querySelectorAll('main .container > section');
+                function filterCourses() {
+                    const grade = gradeSelect.value;
+                    const subject = subjectSelect.value;
+                    courseSections.forEach(section => {
+                        // المادة
+                        const subjectTitle = section.querySelector('h2');
+                        if (!subjectTitle) return;
+                        const subjectMap = {
+                            'اللغة العربية': 'arabic',
+                            'اللغة الإنجليزية': 'english',
+                            'الرياضيات': 'math',
+                            'الفيزياء': 'physics',
+                            'الكيمياء': 'chemistry',
+                            'الأحياء': 'biology',
+                            'التاريخ': 'history',
+                            'الجغرافيا': 'geography',
+                        };
+                        const thisSubject = subjectMap[subjectTitle.textContent.trim()] || '';
+                        // إظهار/إخفاء المادة
+                        let showSection = (subject === 'all' || subject === thisSubject);
+                        // فلترة الكروت داخل المادة حسب الصف
+                        const cards = section.querySelectorAll('.card.course-card');
+                        let anyCardVisible = false;
+                        cards.forEach(card => {
+                            const gradeText = card.querySelector('.card-title')?.textContent || '';
+                            let showCard = (grade === 'all' || gradeText.includes(gradeMap(grade)));
+                            card.parentElement.style.display = showCard ? '' : 'none';
+                            if (showCard) anyCardVisible = true;
+                        });
+                        // إخفاء القسم إذا لا يوجد كروت ظاهرة
+                        section.style.display = (showSection && anyCardVisible) ? '' : 'none';
+                    });
+                }
+                function gradeMap(val) {
+                    if (val === '1') return 'الاول';
+                    if (val === '2') return 'الثاني';
+                    if (val === '3') return 'الثالث';
+                    return '';
+                }
+                gradeSelect.addEventListener('change', filterCourses);
+                subjectSelect.addEventListener('change', filterCourses);
+            });
+        </script>
+
+        <!-- Arabic Course -->
+        <section class="mb-5 animate__animated animate__fadeIn">
+            <h2 class="fs-3 fw-bold mb-3">اللغة العربية</h2>
+            <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+                <div class="col">
+                    <div class="card course-card">
+                        <img src="./img/arb1.jpg" class="card-img" alt="الصف الاول الثانوي " height="200px">
+                        <div class="card-body">
+                            <h5 class="card-title">الصف الاول الثانوي</h5>
+                            <a href="https://youtu.be/velKTw9LoQc" target="_blank" class="btn btn-primary">مشاهدة</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="card course-card">
+                        <img src="./img/arb2.jpg" class="card-img" alt=" الصف الثاني الثانوي " height="200px">
+                        <div class="card-body">
+                            <h5 class="card-title">الصف الثاني الثانوي</h5>
+                            <a href="https://youtu.be/l9Vzjz8qXVc" target="_blank" class="btn btn-primary">مشاهدة</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="card course-card">
+                        <img src="./img/arb3.jpg" class="card-img" alt="الصف الثالث الثانوي">
+                        <div class="card-body">
+                            <h5 class="card-title">الصف الثالث الثانوي</h5>
+                            <a href="https://youtu.be/iSNrV6nJivs" target="_blank" class="btn btn-primary">مشاهدة</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- English Course -->
+        <section class="mb-5 animate__animated animate__fadeIn">
+            <h2 class="fs-3 fw-bold mb-3">اللغة الإنجليزية</h2>
+            <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+                <div class="col">
+                    <div class="card course-card">
+                        <img src="./img/eng1.jpg" class="card-img" alt="درس 1: القواعد" height="200px">
+                        <div class="card-body">
+                            <h5 class="card-title">الصف الاول الثانوي</h5>
+                            <a href="https://youtu.be/jB1OJTvCy7U" target="_blank" class="btn btn-primary">مشاهدة</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="card course-card">
+                        <img src="./img/eng2.jpg" class="card-img" alt="درس 2: القراءة">
+                        <div class="card-body">
+                            <h5 class="card-title"> الصف الثاني الثانوي</h5>
+                            <a href="https://youtu.be/cU9olKJN234" target="_blank" class="btn btn-primary">مشاهدة</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="card course-card">
+                        <img src="./img/eng3.jpg" class="card-img" alt="درس 3: الكتابة">
+                        <div class="card-body">
+                            <h5 class="card-title">الصف الثالث الثانوي</h5>
+                            <a href="https://youtu.be/NjSXmMw2SBQ" target="_blank" class="btn btn-primary">مشاهدة</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Math Course -->
+        <section class="mb-5 animate__animated animate__fadeIn">
+            <h2 class="fs-3 fw-bold mb-3">الرياضيات</h2>
+            <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+                <div class="col">
+                    <div class="card course-card">
+                        <img src="./img/math.jpg" class="card-img" alt="درس 1: الجبر">
+                        <div class="card-body">
+                            <h5 class="card-title">الصف الاول الثانوي</h5>
+                            <a href="https://youtu.be/7wweIX7O1D0" target="_blank" class="btn btn-primary">مشاهدة</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="card course-card">
+                        <img src="./img/math2.jpg" class="card-img" alt="درس 2: الهندسة">
+                        <div class="card-body">
+                            <h5 class="card-title">الصف الثاني الثانوي</h5>
+                            <a href="https://youtu.be/Iq91ixhEULo" target="_blank" class="btn btn-primary">مشاهدة</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="card course-card">
+                        <img src="./img/math3.jpg" class="card-img" alt="درس 3: التفاضل والتكامل">
+                        <div class="card-body">
+                            <h5 class="card-title">الصف الثالث الثانوي</h5>
+                            <a href="https://youtu.be/oY3A2VPuSvo" target="_blank" class="btn btn-primary">مشاهدة</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Physics Course -->
+        <section class="mb-5 animate__animated animate__fadeIn">
+            <h2 class="fs-3 fw-bold mb-3">الفيزياء</h2>
+            <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+                <div class="col">
+                    <div class="card course-card">
+                        <img src="./img/phy1.jpg" class="card-img" alt="درس 1: الحركة">
+                        <div class="card-body">
+                            <h5 class="card-title">الصف الاول الثانوي</h5>
+                            <a href="https://youtu.be/uyXrrXHz-sw" target="_blank" class="btn btn-primary">مشاهدة</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="card course-card">
+                        <img src="./img/phy2.jpg" class="card-img" alt="درس 2: الكهرباء">
+                        <div class="card-body">
+                            <h5 class="card-title">الصف الثاني الثانوي</h5>
+                            <a href="https://youtu.be/fpJ6s9refD8" target="_blank" class="btn btn-primary">مشاهدة</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="card course-card">
+                        <img src="./img/phy3.jpg" class="card-img" alt="درس 3: المغناطيسية">
+                        <div class="card-body">
+                            <h5 class="card-title">الصف الثالث الثانوي</h5>
+                            <a href="https://youtu.be/Wf-TmJCcvwY" target="_blank" class="btn btn-primary">مشاهدة</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Chemistry Course -->
+        <section class="mb-5 animate__animated animate__fadeIn">
+            <h2 class="fs-3 fw-bold mb-3">الكيمياء</h2>
+            <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+                <div class="col">
+                    <div class="card h-100 course-card">
+                        <img src="./img/ch1.jpg" class="card-img" alt="درس 1: الكيمياء العضوية">
+                        <div class="card-body">
+                            <h5 class="card-title">الصف الاول الثانوي </h5>
+                            <a href="https://youtu.be/1pqiUhn2q_A" target="_blank" class="btn btn-primary">مشاهدة</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="card h-100 course-card">
+                        <img src="./img/ch2.jpg" class="card-img" alt="درس 2: الكيمياء غير العضوية">
+                        <div class="card-body">
+                            <h5 class="card-title"> الصف الثاني الثانوي</h5>
+                            <a href="https://youtu.be/h4zT3H42rQc" target="_blank" class="btn btn-primary">مشاهدة</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="card h-100 course-card">
+                        <img src="./img/ch3.jpg" class="card-img" alt="درس 3: الكيمياء التحليلية">
+                        <div class="card-body">
+                            <h5 class="card-title"> الصف الثالث الثانوي</h5>
+                            <a href="https://youtu.be/a1Dw5afoAs0" target="_blank" class="btn btn-primary">مشاهدة</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Biology Course -->
+        <section class="mb-5 animate__animated animate__fadeIn">
+            <h2 class="fs-3 fw-bold mb-3">الأحياء</h2>
+            <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+                <div class="col">
+                    <div class="card h-100 course-card">
+                        <img src="./img/ah1.jpg" class="card-img" alt="درس 1: الخلية" height="200px">
+                        <div class="card-body">
+                            <h5 class="card-title">الصف الاول الثانوي</h5>
+                            <a href="https://www.google.com/url?sa=i&url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3Dl7zVdebc9IA&psig=AOvVaw3-hpZ813Wyx8UaN57be6yf&ust=1743016120622000&source=images&cd=vfe&opi=89978449&ved=0CBUQjRxqFwoTCKiGuKX3pYwDFQAAAAAdAAAAABAE"
+                                target="_blank" class="btn btn-primary">مشاهدة</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="card h-100 course-card">
+                        <img src="./img/ah2.jpg" class="card-img" alt="درس 2: الوراثة" height="200px">
+                        <div class="card-body">
+                            <h5 class="card-title"> الصف الثاني الثانوي </h5>
+                            <a href="https://www.google.com/url?sa=i&url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DOvRT61m-tsc&psig=AOvVaw1C3gzQXXvpBTL0JXnHWAKu&ust=1743016298314000&source=images&cd=vfe&opi=89978449&ved=0CBUQjRxqFwoTCOiij-73pYwDFQAAAAAdAAAAABAE"
+                                target="_blank" class="btn btn-primary">مشاهدة</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="card h-100 course-card">
+                        <img src="./img/ah3.jpg" class="card-img" alt="درس 3: التطور">
+                        <div class="card-body">
+                            <h5 class="card-title">الصف الثالث الثانوي </h5>
+                            <a href="https://www.google.com/imgres?q=%D9%85%D8%B1%D8%A7%D8%AC%D8%B9%D8%A9%20%D8%A7%D9%84%D8%A7%D8%AD%D9%8A%D8%A7%D8%A1%20%D8%A7%D9%84%D8%B5%D9%81%20%D8%A7%D9%84%D8%AB%D8%A7%D9%84%D9%8A%20%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%88%D9%8A&imgurl=https%3A%2F%2Fi.ytimg.com%2Fvi%2FoafnVnHaaDA%2Fmaxresdefault.jpg&imgrefurl=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DoafnVnHaaDA&docid=CXBWmp_Er-RuyM&tbnid=PgcULZGzHw2llM&vet=12ahUKEwjz2_CR-KWMAxXlgf0HHRNwLXoQM3oECHkQAA..i&w=1280&h=720&hcb=2&ved=2ahUKEwjz2_CR-KWMAxXlgf0HHRNwLXoQM3oECHkQAA"
+                                target="_blank" class="btn btn-primary">مشاهدة</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- History Course -->
+        <section class="mb-5 animate__animated animate__fadeIn">
+            <h2 class="fs-3 fw-bold mb-3">التاريخ</h2>
+            <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+                <div class="col">
+                    <div class="card course-card">
+                        <img src="./img/his1.jpg" class="card-img" alt="درس 1: الحضارة المصرية القديمة">
+                        <div class="card-body">
+                            <h5 class="card-title">الصف الاول الثانوي </h5>
+                            <a href="https://youtu.be/pzOXW0kWeNc" target="_blank" class="btn btn-primary">مشاهدة</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="card course-card">
+                        <img src="./img/his2.jpg" class="card-img" alt="درس 2: الحضارة الإسلامية">
+                        <div class="card-body">
+                            <h5 class="card-title">الصف الثاني الثانوي </h5>
+                            <a href="https://youtu.be/NxCef0eJweE" target="_blank" class="btn btn-primary">مشاهدة</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="card course-card">
+                        <img src="./img/his3.jpg" class="card-img" alt="درس 3: الحضارة الأوروبية" height="200px">
+                        <div class="card-body">
+                            <h5 class="card-title">الصف الثالث الثانوي</h5>
+                            <a href="https://youtu.be/IAzs5Jlmopo" target="_blank" class="btn btn-primary">مشاهدة</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Geography Course -->
+        <section class="mb-5 animate__animated animate__fadeIn">
+            <h2 class="fs-3 fw-bold mb-3">الجغرافيا</h2>
+            <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+                <div class="col">
+                    <div class="card course-card">
+                        <img src="./img/ge3.jpg" class="card-img" alt="درس 1: الجغرافيا الطبيعية">
+                        <div class="card-body">
+                            <h5 class="card-title">الصف الاول الثانوي </h5>
+                            <a href="https://youtu.be/J4vskJthZb4" target="_blank" class="btn btn-primary">مشاهدة</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="card course-card">
+                        <img src="./img/ge2.jpg" class="card-img" alt="درس 2: الجغرافيا البشرية">
+                        <div class="card-body">
+                            <h5 class="card-title">الصف الثاني الثانوي </h5>
+                            <a href="https://youtu.be/GuhRx9ucidA" target="_blank" class="btn btn-primary">مشاهدة</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="card course-card">
+                        <img src="./img/ge1.jpg" class="card-img" alt="درس 3: الجغرافيا الاقتصادية">
+                        <div class="card-body">
+                            <h5 class="card-title"> الصف الثالث الثانوي </h5>
+                            <a href="https://youtu.be/u82CfBp8Yck" target="_blank" class="btn btn-primary">مشاهدة</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- إضافة شريط إحصائيات تفاعلي -->
+        <div class="container mb-5">
+            <div class="row text-center">
+                <div class="col-6 col-md-3 mb-3 animate__animated animate__fadeInUp animate__delay-1s">
+                    <div class="stat-box bg-white rounded-4 shadow-sm p-3">
+                        <div class="fs-2 fw-bold text-primary" id="stat-courses">+50</div>
+                        <div class="text-muted">كورس متاح</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3 mb-3 animate__animated animate__fadeInUp animate__delay-2s">
+                    <div class="stat-box bg-white rounded-4 shadow-sm p-3">
+                        <div class="fs-2 fw-bold text-success" id="stat-videos">+200</div>
+                        <div class="text-muted">فيديو تعليمي</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3 mb-3 animate__animated animate__fadeInUp animate__delay-3s">
+                    <div class="stat-box bg-white rounded-4 shadow-sm p-3">
+                        <div class="fs-2 fw-bold text-info" id="stat-users">+10,000</div>
+                        <div class="text-muted">طالب مسجل</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3 mb-3 animate__animated animate__fadeInUp animate__delay-4s">
+                    <div class="stat-box bg-white rounded-4 shadow-sm p-3">
+                        <div class="fs-2 fw-bold text-warning" id="stat-teachers">+30</div>
+                        <div class="text-muted">مدرس خبير</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- فيتشرز إضافية: زر للعودة لأعلى الصفحة -->
+        <button id="backToTop" class="btn btn-primary rounded-circle"
+            style="position:fixed;bottom:30px;left:30px;z-index:999;display:none;width:54px;height:54px;font-size:1.5rem;box-shadow:0 2px 12px rgba(37,99,235,0.18);">
+            <i class="fas fa-arrow-up"></i>
+        </button>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer-modern py-5 mt-5">
+        <div class="container">
+            <div class="row g-4 align-items-stretch">
+                <div class="col-lg-3 col-md-6 mb-4 mb-lg-0">
+                    <h3 class="fs-5 fw-bold mb-3">عن الموقع</h3>
+                    <p class="footer-desc mb-3">Masar منصة تعليمية متخصصة في تقديم دروس الثانوية العامة بطريقة مبسطة
+                        ومجانية.</p>
+                    <div class="d-flex gap-3 social-icons">
+                        <a href="#" class="footer-icon" aria-label="فيسبوك"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="footer-icon" aria-label="تويتر"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="footer-icon" aria-label="انستجرام"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="footer-icon" aria-label="يوتيوب"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4 mb-lg-0">
+                    <h3 class="fs-5 fw-bold mb-3">روابط سريعة</h3>
+                    <ul class="list-unstyled footer-links">
+                        <li class="mb-2"><a href="index.html">الرئيسية</a></li>
+                        <li class="mb-2"><a href="course-details.html">الكورسات</a></li>
+                        <li class="mb-2"><a href="teachers.html">المدرسين</a></li>
+                        <li class="mb-2"><a href="about.html">عن الموقع</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4 mb-lg-0">
+                    <h3 class="fs-5 fw-bold mb-3">المواد الدراسية</h3>
+                    <ul class="list-unstyled footer-links">
+                        <li class="mb-2"><a href="course-details.html">اللغة العربية</a></li>
+                        <li class="mb-2"><a href="course-details.html">اللغة الإنجليزية</a></li>
+                        <li class="mb-2"><a href="course-details.html">الرياضيات</a></li>
+                        <li class="mb-2"><a href="course-details.html">الفيزياء</a></li>
+                        <li class="mb-2"><a href="course-details.html">الكيمياء</a></li>
+                        <li class="mb-2"><a href="course-details.html">الأحياء</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h3 class="fs-5 fw-bold mb-3">اتصل بنا</h3>
+                    <ul class="list-unstyled footer-contact text-muted mb-3">
+                        <li class="mb-2"><i class="fas fa-envelope ms-2"></i>masarteam@gmail.com</li>
+                        <li class="mb-2"><i class="fas fa-phone ms-2"></i>+20 1101970882</li>
+                        <li class="mb-2"><i class="fas fa-map-marker-alt ms-2"></i>بني سويف - مصر</li>
+                    </ul>
+                    <div class="newsletter-box mt-3"></div>
+                    <!-- Bootstrap JS -->
+                    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+                    <!-- Custom JS -->
+                    <script src="dark-mode.js"></script>
+                    <script src="script.js"></script>
+                    <script src="profile-dropdown.js"></script>
+
+</body>
+
+</html>

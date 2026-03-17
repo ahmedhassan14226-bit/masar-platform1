@@ -1,0 +1,379 @@
+body.dark-mode {
+    background: #181f2a !important;
+    color: #e3e6ed !important;
+}
+
+body.dark-mode .bg-white,
+body.dark-mode .card,
+body.dark-mode .navbar,
+body.dark-mode .footer,
+body.dark-mode .modal-content {
+    background: #232c3a !important;
+    color: #e3e6ed !important;
+    border-color: #232c3a !important;
+}
+
+body.dark-mode .border,
+body.dark-mode .border-top,
+body.dark-mode .border-bottom,
+body.dark-mode .border-end,
+body.dark-mode .border-start {
+    border-color: #232c3a !important;
+}
+
+body.dark-mode .navbar,
+body.dark-mode .navbar-light {
+    background: #232c3a !important;
+    color: #e3e6ed !important;
+}
+
+body.dark-mode .card-header,
+body.dark-mode .bg-primary {
+    background: #2563eb !important;
+    color: #fff !important;
+}
+
+body.dark-mode .card,
+body.dark-mode .card-body,
+body.dark-mode .card-footer {
+    background: #232c3a !important;
+    color: #e3e6ed !important;
+}
+
+body.dark-mode .form-control,
+body.dark-mode .form-select,
+body.dark-mode input,
+body.dark-mode textarea {
+    background: #232c3a !important;
+    color: #e3e6ed !important;
+    border-color: #334155 !important;
+}
+
+body.dark-mode .form-control:focus,
+body.dark-mode .form-select:focus {
+    background: #232c3a !important;
+    color: #fff !important;
+    border-color: #2563eb !important;
+    box-shadow: 0 0 0 0.2rem #2563eb33;
+}
+
+body.dark-mode .table,
+body.dark-mode .table-hover,
+body.dark-mode .table-light,
+body.dark-mode .table-striped {
+    background: #232c3a !important;
+    color: #e3e6ed !important;
+}
+
+body.dark-mode .table thead,
+body.dark-mode .table-light thead th {
+    background: #1e2633 !important;
+    color: #fff !important;
+}
+
+body.dark-mode .table-hover tbody tr:hover {
+    background: #1e2633 !important;
+}
+
+body.dark-mode .list-group-item {
+    background: #232c3a !important;
+    color: #e3e6ed !important;
+    border-color: #334155 !important;
+}
+
+body.dark-mode .btn-primary,
+body.dark-mode .btn-success,
+body.dark-mode .btn-outline-primary {
+    background: #2563eb !important;
+    color: #fff !important;
+    border-color: #2563eb !important;
+}
+
+body.dark-mode .btn-outline-primary {
+    background: transparent !important;
+    color: #60a5fa !important;
+    border-color: #2563eb !important;
+}
+
+body.dark-mode .btn-outline-primary:hover,
+body.dark-mode .btn-outline-primary:focus {
+    background: #2563eb !important;
+    color: #fff !important;
+}
+
+body.dark-mode .btn-outline-secondary {
+    background: transparent !important;
+    color: #94a3b8 !important;
+    border-color: #334155 !important;
+}
+
+body.dark-mode .btn-outline-secondary:hover,
+body.dark-mode .btn-outline-secondary:focus {
+    background: #334155 !important;
+    color: #fff !important;
+}
+
+body.dark-mode .shadow-sm,
+body.dark-mode .shadow-header,
+body.dark-mode .shadow-footer {
+    box-shadow: 0 2px 8px #10182833 !important;
+}
+
+body.dark-mode .text-primary {
+    color: #60a5fa !important;
+}
+
+body.dark-mode .bg-secondary {
+    background: #334155 !important;
+    color: #fff !important;
+}
+
+body.dark-mode .alert-info {
+    background: #1e2633 !important;
+    color: #60a5fa !important;
+    border-color: #2563eb !important;
+}
+
+body.dark-mode .alert-danger {
+    background: #2d1e1e !important;
+    color: #f87171 !important;
+    border-color: #ef4444 !important;
+}
+
+body.dark-mode .alert-warning {
+    background: #332f1e !important;
+    color: #facc15 !important;
+    border-color: #facc15 !important;
+}
+
+body.dark-mode .input-group-text {
+    background: #232c3a !important;
+    color: #e3e6ed !important;
+    border-color: #334155 !important;
+}
+
+body.dark-mode .modal-content {
+    background: #232c3a !important;
+    color: #e3e6ed !important;
+}
+
+body.dark-mode .dropdown-menu {
+    background: #232c3a !important;
+    color: #e3e6ed !important;
+}
+
+body.dark-mode .dropdown-item {
+    color: #e3e6ed !important;
+}
+
+body.dark-mode .dropdown-item:hover,
+body.dark-mode .dropdown-item:focus {
+    background: #2563eb !important;
+    color: #fff !important;
+}
+
+body.dark-mode .footer,
+body.dark-mode footer {
+    background: #181f2a !important;
+    color: #e3e6ed !important;
+}
+
+body.dark-mode .active-row {
+    background: #333d4b !important;
+}
+
+body.dark-mode .list-group-item-success {
+    background: #1e293b !important;
+    color: #22d3ee !important;
+}
+
+body.dark-mode .list-group-item-danger {
+    background: #3b1e1e !important;
+    color: #f87171 !important;
+}
+
+body.dark-mode .list-group-item-info {
+    background: #1e2633 !important;
+    color: #60a5fa !important;
+}
+
+/* أقسام الصفحة الرئيسية */
+body.dark-mode .bg-primary {
+    background: #2563eb !important;
+    color: #fff !important;
+}
+body.dark-mode .text-white {
+    color: #e3e6ed !important;
+}
+body.dark-mode .card.course-card,
+body.dark-mode .card.teacher-card {
+    background: #232c3a !important;
+    color: #e3e6ed !important;
+    border-color: #334155 !important;
+}
+body.dark-mode .card.course-card .btn-light,
+body.dark-mode .card.teacher-card .btn-light {
+    background: #334155 !important;
+    color: #60a5fa !important;
+    border-color: #2563eb !important;
+}
+body.dark-mode .card.course-card .btn-light:hover,
+body.dark-mode .card.teacher-card .btn-light:hover {
+    background: #2563eb !important;
+    color: #fff !important;
+}
+body.dark-mode .section-title {
+    color: #60a5fa !important;
+}
+body.dark-mode .footer-links a {
+    color: #60a5fa !important;
+}
+body.dark-mode .footer-links a:hover {
+    color: #fff !important;
+}
+body.dark-mode .input-group input,
+body.dark-mode .input-group .btn {
+    background: #232c3a !important;
+    color: #e3e6ed !important;
+    border-color: #334155 !important;
+}
+body.dark-mode .input-group .btn-primary {
+    background: #2563eb !important;
+    color: #fff !important;
+    border-color: #2563eb !important;
+}
+body.dark-mode .input-group .btn-primary:hover {
+    background: #1e40af !important;
+}
+body.dark-mode .grade-card-content {
+    background: #232c3a !important;
+    color: #e3e6ed !important;
+    border-color: #334155 !important;
+}
+body.dark-mode .grade-card-title {
+    color: #60a5fa !important;
+}
+body.dark-mode .btn-outline-primary {
+    color: #60a5fa !important;
+    border-color: #2563eb !important;
+}
+body.dark-mode .btn-outline-primary:hover {
+    background: #2563eb !important;
+    color: #fff !important;
+}
+body.dark-mode .btn-primary {
+    background: #2563eb !important;
+    color: #fff !important;
+    border-color: #2563eb !important;
+}
+body.dark-mode .btn-primary:hover {
+    background: #1e40af !important;
+}
+body.dark-mode .bg-white {
+    background: #232c3a !important;
+}
+body.dark-mode .text-muted {
+    color: #94a3b8 !important;
+}
+body.dark-mode .form-control,
+body.dark-mode .form-select {
+    background: #232c3a !important;
+    color: #e3e6ed !important;
+    border-color: #334155 !important;
+}
+body.dark-mode .form-control:focus,
+body.dark-mode .form-select:focus {
+    background: #232c3a !important;
+    color: #fff !important;
+    border-color: #2563eb !important;
+    box-shadow: 0 0 0 0.2rem #2563eb33;
+}
+
+body.dark-mode .bg-light,
+body.dark-mode section.bg-light,
+body.dark-mode .search-section,
+body.dark-mode .join-teacher-section {
+    background-color: #23272f !important;
+    color: #e3e3e3 !important;
+    border-radius: 1.2rem;
+    box-shadow: 0 2px 12px #0002;
+    border: 1px solid #333 !important;
+}
+body.dark-mode .search-section input,
+body.dark-mode .search-section select,
+body.dark-mode .join-teacher-section input,
+body.dark-mode .join-teacher-section textarea {
+    background: #1e2633 !important;
+    color: #fff !important;
+    border-color: #1e2633 !important;
+}
+body.dark-mode .search-section .btn,
+body.dark-mode .join-teacher-section .btn {
+    background: #2563eb !important;
+    color: #fff !important;
+    border: none;
+}
+body.dark-mode .search-section .btn:hover,
+body.dark-mode .join-teacher-section .btn:hover {
+    background: #1746a2 !important;
+}
+body.dark-mode .search-section label,
+body.dark-mode .join-teacher-section label {
+    color: #bfc8e2 !important;
+    
+}
+
+body.dark-mode .footer-modern {
+    background: linear-gradient(135deg, #18191a 0%, #232526 100%);
+    color: #e0e0e0;
+}
+body.dark-mode .footer-modern .footer-desc {
+    color: #b0b0b0;
+}
+body.dark-mode .footer-modern .footer-links a {
+    color: #b0eaff;
+}
+body.dark-mode .footer-modern .footer-links a:hover {
+    color: #00bcd4;
+}
+body.dark-mode .footer-modern .footer-icon {
+    background: rgba(0,188,212,0.08);
+    color: #b0eaff;
+}
+body.dark-mode .footer-modern .footer-icon:hover {
+    background: #00bcd4;
+    color: #18191a;
+}
+body.dark-mode .footer-modern .footer-contact i {
+    color: #00bcd4;
+}
+body.dark-mode .footer-modern .newsletter-box {
+    background: rgba(0,188,212,0.04);
+}
+body.dark-mode .footer-modern .newsletter-input {
+    background: #232526;
+    color: #e0e0e0;
+}
+body.dark-mode .footer-modern .newsletter-input:focus {
+    background: #18191a;
+}
+body.dark-mode .footer-modern .newsletter-btn {
+    background: #00bcd4;
+    color: #18191a;
+}
+body.dark-mode .footer-modern .newsletter-btn:hover {
+    background: #0097a7;
+    color: #fff;
+}
+body.dark-mode .footer-modern small {
+    color: #b0b0b0;
+}
+
+/* الوضع الليلي - خلفية داكنة لأقسام المواد في صفحة الكورسات */
+body.dark-mode #courses-list section {
+  background: linear-gradient(120deg, #181a2a 0%, #232946 100%);
+  color: #fff;
+  border-radius: 1.7rem;
+  padding: 1.5rem;
+  transition: background 0.4s, color 0.4s;
+}

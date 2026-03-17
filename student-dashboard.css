@@ -1,0 +1,595 @@
+/* student-dashboard.css - تصميم عصري متجاوب لواجهة داشبورد الطالب */
+body {
+  margin: 0;
+  font-family: 'Cairo', Tahoma, Arial, sans-serif;
+  background: #f6f8fa;
+  color: #222;
+}
+.dashboard-container {
+  display: flex;
+  min-height: 100vh;
+}
+.sidebar {
+  width: 250px;
+  background: linear-gradient(135deg, #2563eb 0%, #00bcd4 100%);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem 1rem 1rem 1rem;
+  box-shadow: 2px 0 16px #2563eb22;
+  min-height: 100vh;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  transition: width 0.25s cubic-bezier(.4,2,.6,1);
+}
+.sidebar.collapsed {
+  width: 70px;
+  padding-left: 0.2rem;
+  padding-right: 0.2rem;
+  align-items: flex-start;
+}
+.sidebar-toggle {
+  position: absolute;
+  top: 1.2rem;
+  left: 1.2rem;
+  background: #fff;
+  color: #2563eb;
+  border: none;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px #2563eb22;
+  cursor: pointer;
+  transition: background 0.18s, color 0.18s;
+  z-index: 20;
+}
+.sidebar.collapsed .sidebar-name,
+.sidebar.collapsed .sidebar-nav a span {
+  display: none;
+}
+.sidebar-nav {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+}
+.sidebar-nav a {
+  color: #fff;
+  text-decoration: none;
+  padding: 0.7rem 1rem;
+  border-radius: 8px;
+  font-size: 1.05rem;
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+  transition: background 0.18s, color 0.18s;
+  position: relative;
+}
+.sidebar-nav a.active, .sidebar-nav a:hover {
+  background: #fff;
+  color: #2563eb;
+}
+.sidebar-nav a i {
+  min-width: 22px;
+  text-align: center;
+  font-size: 1.2em;
+}
+.sidebar.collapsed .sidebar-nav a {
+  justify-content: center;
+  padding: 0.7rem 0.3rem;
+}
+.sidebar.collapsed .sidebar-avatar {
+  width: 44px;
+  height: 44px;
+}
+.sidebar-profile {
+  text-align: center;
+  margin-bottom: 2rem;
+  width: 100%;
+  transition: margin 0.2s;
+}
+.sidebar.collapsed .sidebar-profile {
+  margin-bottom: 0.5rem;
+}
+.sidebar-avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  box-shadow: 0 2px 12px #00bcd433;
+  object-fit: cover;
+  transition: width 0.2s, height 0.2s;
+}
+.sidebar-name {
+  margin-top: 0.7rem;
+  font-weight: bold;
+  font-size: 1.1rem;
+  letter-spacing: 0.5px;
+  transition: opacity 0.2s;
+}
+.main-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #fff;
+  padding: 1rem 2rem 1rem 1.5rem;
+  box-shadow: 0 2px 12px #2563eb11;
+  position: sticky;
+  top: 0;
+  z-index: 9;
+}
+.topbar-left, .topbar-center, .topbar-right {
+  display: flex;
+  align-items: center;
+}
+.topbar-center {
+  flex: 1;
+  justify-content: center;
+}
+.search-input {
+  width: 260px;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  border: 1.5px solid #e0e7ef;
+  font-size: 1rem;
+  transition: border 0.18s;
+}
+.search-input:focus {
+  outline: none;
+  border-color: #2563eb;
+}
+.topbar-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 2px solid #2563eb;
+  object-fit: cover;
+  margin-right: 0.5rem;
+}
+.notif-btn {
+  background: none;
+  border: none;
+  color: #2563eb;
+  font-size: 1.5rem;
+  position: relative;
+  cursor: pointer;
+  margin-left: 0.7rem;
+  transition: color 0.18s;
+}
+.notif-btn:hover { color: #00bcd4; }
+.notif-dot {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 10px;
+  height: 10px;
+  background: #ff5252;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  display: inline-block;
+}
+.notif-dropdown {
+  display: none;
+  position: absolute;
+  right: 0;
+  top: 2.5rem;
+  background: #fff;
+  color: #222;
+  min-width: 240px;
+  box-shadow: 0 4px 24px #2563eb22;
+  border-radius: 12px;
+  padding: 1rem 0.7rem;
+  z-index: 100;
+  text-align: right;
+}
+.notif-title {
+  font-weight: bold;
+  color: #2563eb;
+  margin-bottom: 0.5rem;
+}
+.notif-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.notif-list li {
+  padding: 0.5rem 0.2rem;
+  border-bottom: 1px solid #f0f4fa;
+  font-size: 0.98rem;
+}
+.notif-list li:last-child { border-bottom: none; }
+.dashboard-content {
+  padding: 2.5rem 2rem 2rem 2rem;
+  flex: 1;
+  min-width: 0;
+}
+.section-title {
+  font-weight: bold;
+  color: #2563eb;
+  margin: 2.2rem 0 1rem 0;
+  font-size: 1.15rem;
+}
+.overview-cards {
+  display: flex;
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+  flex-wrap: wrap;
+}
+.overview-card {
+  background: #fff;
+  border-radius: 1.1rem;
+  box-shadow: 0 2px 12px #2563eb11;
+  padding: 1.2rem 2.2rem;
+  text-align: center;
+  min-width: 140px;
+  flex: 1 1 120px;
+  transition: box-shadow 0.18s, transform 0.18s;
+}
+.overview-card:hover {
+  box-shadow: 0 8px 32px #2563eb22;
+  transform: translateY(-6px) scale(1.04);
+}
+.overview-title {
+  color: #00bcd4;
+  font-size: 1.05rem;
+  margin-bottom: 0.5rem;
+}
+.overview-value {
+  font-size: 2.1rem;
+  font-weight: bold;
+  color: #2563eb;
+}
+/* نظرة عامة احترافية */
+.overview-header {
+  background: var(--bs-light);
+  border-radius: 1rem;
+  padding: 1.2rem 2rem;
+  box-shadow: 0 2px 12px #2563eb11;
+  margin-bottom: 2rem;
+}
+.overview-avatar {
+  border: 3px solid var(--bs-primary);
+  box-shadow: 0 2px 8px #2563eb33;
+  transition: transform 0.2s;
+}
+.overview-avatar:hover {
+  transform: scale(1.07) rotate(-2deg);
+}
+.overview-cards .overview-card {
+  border-radius: 1rem;
+  transition: box-shadow 0.2s, transform 0.2s;
+  cursor: pointer;
+  background: var(--bs-white);
+  min-height: 150px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px #2563eb11;
+  border: 2px solid transparent;
+}
+.overview-cards .overview-card:hover, .overview-cards .overview-card:focus {
+  box-shadow: 0 4px 24px #2563eb22;
+  border-color: var(--bs-primary);
+  transform: translateY(-4px) scale(1.03);
+  z-index: 2;
+}
+.overview-cards .overview-icon {
+  margin-bottom: 0.5rem;
+}
+.overview-cards .overview-title {
+  font-size: 1.1em;
+  font-weight: 600;
+  color: var(--bs-dark);
+}
+.overview-cards .overview-value {
+  font-size: 2.1em;
+  font-weight: bold;
+  color: var(--bs-primary);
+}
+.overview-cards .overview-action {
+  opacity: 0.8;
+  font-size: 0.95em;
+}
+/* بطاقات أحدث الكورسات/المهام/الشهادات */
+#overview-latest-courses > div,
+#overview-latest-tasks > div,
+#overview-latest-certificates > div {
+  background: var(--bs-white);
+  border-radius: 0.7rem;
+  transition: box-shadow 0.2s, background 0.2s;
+  cursor: pointer;
+}
+#overview-latest-courses > div:hover,
+#overview-latest-tasks > div:hover,
+#overview-latest-certificates > div:hover {
+  background: #f0f4ff;
+  box-shadow: 0 2px 8px #2563eb22;
+}
+#overview-latest-notifications li {
+  border-radius: 0.7rem;
+  margin-bottom: 0.3rem;
+  background: var(--bs-white);
+  transition: background 0.2s;
+}
+#overview-latest-notifications li:hover {
+  background: #e9f5ff;
+}
+/* أزرار سريعة */
+.overview-page .btn {
+  border-radius: 2rem;
+  font-weight: 500;
+  transition: background 0.2s, color 0.2s;
+}
+.overview-page .btn:hover {
+  background: var(--bs-primary);
+  color: #fff;
+}
+/* الوضع الليلي */
+body.dark-mode .overview-header,
+body.dark-mode .overview-cards .overview-card,
+body.dark-mode #overview-latest-courses > div,
+body.dark-mode #overview-latest-tasks > div,
+body.dark-mode #overview-latest-certificates > div,
+body.dark-mode #overview-latest-notifications li {
+  background: #232a3b !important;
+  color: #fff !important;
+  border-color: #2d3a5a !important;
+}
+body.dark-mode .overview-cards .overview-title,
+body.dark-mode .overview-cards .overview-value {
+  color: #fff !important;
+}
+body.dark-mode .overview-cards .overview-card:hover {
+  box-shadow: 0 4px 24px #2563eb44;
+  border-color: #2563eb;
+}
+.courses-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.2rem;
+}
+.course-card {
+  background: #fff;
+  border-radius: 1rem;
+  box-shadow: 0 2px 12px #00bcd411;
+  padding: 1.2rem 1.1rem 1.1rem 1.1rem;
+  transition: box-shadow 0.18s, transform 0.18s;
+  position: relative;
+}
+.course-card:hover {
+  box-shadow: 0 8px 32px #00bcd422;
+  transform: translateY(-4px) scale(1.03);
+}
+.course-title {
+  font-weight: bold;
+  color: #2563eb;
+  font-size: 1.1rem;
+}
+.course-teacher {
+  color: #888;
+  font-size: 0.98rem;
+  margin-bottom: 0.7rem;
+}
+.progress-bar {
+  background: #e0e7ef;
+  border-radius: 8px;
+  height: 10px;
+  margin-bottom: 0.4rem;
+  overflow: hidden;
+}
+.progress {
+  background: linear-gradient(90deg, #2563eb 0%, #00bcd4 100%);
+  height: 100%;
+  border-radius: 8px;
+  transition: width 0.5s cubic-bezier(.4,2,.6,1);
+}
+.progress-label {
+  font-size: 0.95rem;
+  color: #00bcd4;
+  font-weight: bold;
+  text-align: left;
+}
+.tasks-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border-radius: 1rem;
+  box-shadow: 0 2px 12px #2563eb11;
+  margin-bottom: 1.5rem;
+  overflow: hidden;
+}
+.tasks-table th, .tasks-table td {
+  padding: 0.8rem 0.5rem;
+  text-align: center;
+  border-bottom: 1px solid #f0f4fa;
+}
+.tasks-table th {
+  background: #f6f8fa;
+  color: #2563eb;
+  font-weight: bold;
+}
+.tasks-table tr:last-child td { border-bottom: none; }
+.status {
+  padding: 0.3em 1em;
+  border-radius: 1em;
+  font-size: 0.95em;
+  font-weight: bold;
+  display: inline-block;
+}
+.status.pending { background: #fff3cd; color: #856404; }
+.status.upcoming { background: #e3f2fd; color: #2563eb; }
+.status.done { background: #d4edda; color: #155724; }
+.certificates-list {
+  display: flex;
+  gap: 1.2rem;
+  flex-wrap: wrap;
+}
+.certificate-card {
+  background: #fff;
+  border-radius: 1rem;
+  box-shadow: 0 2px 12px #00bcd411;
+  padding: 1.1rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-size: 1.1rem;
+  color: #2563eb;
+  transition: box-shadow 0.18s, transform 0.18s;
+}
+.certificate-card i {
+  color: #ffc107;
+  font-size: 1.5em;
+}
+.certificate-card:hover {
+  box-shadow: 0 8px 32px #00bcd422;
+  transform: translateY(-4px) scale(1.03);
+}
+.calendar-box {
+  background: #fff;
+  border-radius: 1rem;
+  box-shadow: 0 2px 12px #2563eb11;
+  padding: 1.2rem 1.5rem;
+  max-width: 420px;
+  margin: 0 auto;
+}
+.calendar-header {
+  font-weight: bold;
+  color: #2563eb;
+  margin-bottom: 0.7rem;
+  text-align: center;
+}
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.2rem;
+  text-align: center;
+  font-size: 1.05rem;
+}
+.calendar-grid span, .calendar-grid div {
+  padding: 0.4em 0.2em;
+  border-radius: 6px;
+  min-width: 2.1em;
+  min-height: 2.1em;
+  display: inline-block;
+}
+.calendar-grid .today {
+  background: linear-gradient(90deg, #2563eb 0%, #00bcd4 100%);
+  color: #fff;
+  font-weight: bold;
+}
+.settings-section {
+  background: #fff;
+  border-radius: 1.2rem;
+  box-shadow: 0 2px 16px #2563eb11;
+  padding: 2rem 1.5rem 1.5rem 1.5rem;
+  margin-bottom: 2rem;
+  max-width: 520px;
+  margin-left: auto;
+  margin-right: auto;
+}
+#settings-form .form-check {
+  margin-bottom: 0.7rem;
+}
+#settings-form .form-check-label {
+  font-weight: 500;
+  color: #2563eb;
+  margin-right: 0.5rem;
+}
+#settings-form .form-select {
+  border-radius: 0.7rem;
+}
+#settings-form .btn-outline-danger {
+  border-radius: 0.7rem;
+  font-weight: bold;
+}
+#settings-success-msg, #settings-danger-msg {
+  font-size: 1.05em;
+  margin-top: 0.5rem;
+  margin-bottom: 0.2rem;
+  border-radius: 0.7rem;
+}
+#settings-avatar-preview {
+  box-shadow: 0 2px 12px #00bcd433;
+  border: 3px solid #2563eb;
+}
+@media (max-width: 900px) {
+  .dashboard-container { flex-direction: column; }
+  .sidebar { 
+    flex-direction: row; 
+    width: 100%; 
+    min-height: unset; 
+    padding: 1rem 0.5rem; 
+    position: static; 
+    position: fixed;
+    left: 0;
+    top: 0;
+    height: 100vh;
+    z-index: 1001;
+    transition: transform 0.3s cubic-bezier(.4,2,.6,1), width 0.25s cubic-bezier(.4,2,.6,1);
+    transform: translateX(-100%);
+  }
+  .sidebar.open {
+    transform: translateX(0);
+  }
+  .sidebar-toggle {
+    left: auto;
+    right: 1.2rem;
+  }
+  .sidebar-profile { margin-bottom: 0; margin-left: 1.5rem; }
+  .sidebar-nav { flex-direction: row; gap: 0.2rem; justify-content: center; }
+  .sidebar-nav a { padding: 0.5rem 0.7rem; font-size: 0.98rem; }
+}
+@media (max-width: 700px) {
+  .dashboard-content { padding: 1.2rem 0.3rem; }
+  .overview-cards { flex-direction: column; gap: 0.7rem; }
+  .courses-list { grid-template-columns: 1fr; }
+  .calendar-box { padding: 0.7rem 0.2rem; }
+}
+
+/* === CSS منقول من student-dashboard.html (نظرة عامة وأسلوب عصري) === */
+.overview-topnav {background: var(--bs-light); border-radius: 1.5em; box-shadow: 0 2px 12px #2563eb11; padding: 0.5em 0;}
+.overview-nav-list .nav-link {font-weight: bold; color: #2563eb; border-radius: 2em; transition: background 0.2s, color 0.2s;}
+.overview-nav-list .nav-link.active, .overview-nav-list .nav-link:focus {background: linear-gradient(90deg,#2563eb 60%,#1746a2 100%); color: #fff;}
+.overview-nav-list .nav-link:hover {background: #e3f0ff; color: #1746a2;}
+.overview-card {transition: box-shadow 0.2s, transform 0.2s;}
+.overview-card:hover {box-shadow: 0 6px 24px #2563eb22; transform: translateY(-4px) scale(1.02);}
+.bg-gradient-primary {background: linear-gradient(135deg, #e3f0ff 0%, #f8fbff 100%);}
+.bg-gradient-success {background: linear-gradient(135deg, #e6f9f0 0%, #f8fbff 100%);}
+.bg-gradient-warning {background: linear-gradient(135deg, #fffbe6 0%, #f8fbff 100%);}
+.ribbon {position: absolute; left: -12px; top: 12px; padding: 2px 18px; font-size: 0.95em; font-weight: bold; border-radius: 0 8px 8px 0; z-index: 2; box-shadow: 0 2px 8px #0001;}
+.ribbon-top-left {transform: rotate(-8deg);}
+.overview-latest-section .card {min-height: 220px;}
+.mini-course-card, .mini-task-card, .mini-certificate-card {
+  display: flex; align-items: center; background: #f8fbff; border-radius: 1.2em; box-shadow: 0 2px 8px #2563eb11; padding: 0.4em 1em 0.4em 0.7em; transition: box-shadow 0.2s, background 0.2s; margin-bottom: 0.2em; position: relative; overflow: hidden; cursor: pointer; border: 1.5px solid #e3f0ff; min-width: 220px; max-width: 260px;
+}
+.mini-course-card:hover, .mini-task-card:hover, .mini-certificate-card:hover {background: linear-gradient(90deg, #e3f0ff 60%, #f8fbff 100%); box-shadow: 0 4px 16px #2563eb22; border-color: #2563eb;}
+.mini-course-thumb, .mini-task-thumb, .mini-certificate-thumb {width: 38px; height: 38px; border-radius: 50%; object-fit: cover; margin-left: 0.7em; border: 2px solid #2563eb33; box-shadow: 0 1px 4px #2563eb22;}
+.mini-course-info, .mini-task-info, .mini-certificate-info {flex: 1; min-width: 0;}
+.mini-course-title, .mini-task-title, .mini-certificate-title {font-weight: bold; font-size: 1.01em; color: #1746a2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;}
+.mini-course-meta, .mini-task-meta, .mini-certificate-meta {font-size: 0.93em; color: #2563ebbb; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;}
+.mini-course-progress, .mini-task-progress {font-size: 0.98em; font-weight: bold; color: #2563eb; background: #e3f0ff; border-radius: 1em; padding: 0.2em 0.8em; margin-right: 0.5em; box-shadow: 0 1px 4px #2563eb11;}
+.mini-task-status {font-size: 0.95em; font-weight: bold; border-radius: 1em; padding: 0.2em 0.8em; margin-right: 0.5em;}
+.mini-task-status.done {background: #e6f9f0; color: #198754;}
+.mini-task-status.pending {background: #fffbe6; color: #ffc107;}
+.mini-certificate-date {font-size: 0.93em; color: #1746a2; margin-right: 0.5em;}
+/* الوضع الليلي */
+body.dark-mode .overview-topnav {background: #23272f; box-shadow: 0 2px 12px #0002;}
+body.dark-mode .overview-nav-list .nav-link {color: #90caf9;}
+body.dark-mode .overview-nav-list .nav-link.active, body.dark-mode .overview-nav-list .nav-link:focus {background: linear-gradient(90deg,#2563eb 60%,#1746a2 100%); color: #fff;}
+body.dark-mode .overview-nav-list .nav-link:hover {background: #23272f; color: #fff;}
+body.dark-mode .overview-card {background: #23272f !important; color: #fff;}
+body.dark-mode .mini-course-card, body.dark-mode .mini-task-card, body.dark-mode .mini-certificate-card {background: #23272f; border-color: #1746a2; color: #fff;}
+body.dark-mode .mini-course-card:hover, body.dark-mode .mini-task-card:hover, body.dark-mode .mini-certificate-card:hover {background: #1746a2; color: #fff;}

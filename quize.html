@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>اختبارات - منصة الكورسات التعليمية</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="dark-mode.css">
+  <!-- Quiz CSS -->
+  <link rel="stylesheet" href="quize.css">
+</head>
+
+<body>
+  <!-- Header -->
+  <header class="navbar navbar-expand-lg navbar-light custom-navbar sticky-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold text-primary" href="index.html">
+        <img src="./img/logo.png" alt="Msar Logo">Masar
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="index.html">الرئيسية</a></li>
+          <li class="nav-item"><a class="nav-link" href="courses.html">الكورسات</a></li>
+          <li class="nav-item"><a class="nav-link" href="teachers.html">المدرسين</a></li>
+          <li class="nav-item"><a class="nav-link active" href="quize.html">اختبارات</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">عن الموقع</a></li>
+
+          <!-- أيقونة المهام منفصلة للموبايل فقط -->
+          <li class="nav-item dropdown d-md-none">
+            <a class="nav-link position-relative" href="#" id="tasksMenu" role="button" data-bs-toggle="dropdown"
+              aria-expanded="false" title="المهام">
+              <i class="fas fa-tasks fa-lg"></i>
+              <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
+                id="tasks-badge" style="font-size:0.7em;display:none;">0</span>
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="tasksMenu" style="min-width: 320px;">
+              <li class="dropdown-header fw-bold text-primary"><i class="fas fa-tasks me-2"></i>مهامي</li>
+              <li>
+                <hr class="dropdown-divider">
+              </li>
+              <li>
+                <div id="tasks-list" style="max-height:220px;overflow-y:auto;">
+                  <!-- المهام ستظهر هنا -->
+                </div>
+              </li>
+              <li>
+                <hr class="dropdown-divider">
+              </li>
+              <li>
+                <button class="dropdown-item text-center text-success" id="add-task-btn"><i class="fas fa-plus"></i>
+                  إضافة مهمة جديدة</button>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <button id="theme-toggle" class="theme-toggle ms-2">
+              <i class="fas fa-moon"></i>
+            </button>
+          </li>
+        </ul>
+        <div class="d-flex align-items-center" id="header-auth-area">
+          <!-- سيتم توليد الدروب داون الخاص بالملف الشخصي هنا تلقائيًا -->
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+
+  <main class="container my-5">
+    <section class="quiz-intro-section mb-5">
+      <div
+        class="row align-items-center g-4 bg-white rounded-4 shadow-lg p-4 flex-md-row flex-column-reverse border border-2 border-primary-subtle position-relative overflow-hidden"
+        style="background: linear-gradient(120deg, #f8fafc 60%, #e3f0ff 100%);">
+        <div class="col-md-8">
+          <h1 class="fw-bold text-primary mb-3 display-5">لوحة اختبارات المواد</h1>
+          <p class="fs-5 text-secondary mb-4">
+            مرحباً بك في صفحة الاختبارات التفاعلية! يمكنك هنا اختيار الصف الدراسي، الترم، والمادة، ثم بدء اختبارك مباشرة
+            مع لوحة إحصائيات متقدمة تعرض نتائجك وتقدمك الأكاديمي بشكل احترافي.<br>
+            استمتع بتجربة تعليمية ممتعة مع ميزات مثل مراجعة الإجابات، تصدير النتائج، وطباعة الشهادات.
+          </p>
+          <ul class="list-unstyled mb-0 text-secondary fs-5">
+            <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i> اختبارات تفاعلية فورية</li>
+            <li class="mb-2"><i class="fas fa-chart-bar text-info me-2"></i> إحصائيات ونتائج مفصلة لكل مادة</li>
+            <li class="mb-2"><i class="fas fa-print text-dark me-2"></i> إمكانية طباعة أو تصدير النتائج</li>
+            <li><i class="fas fa-eye text-primary me-2"></i> مراجعة الإجابات بعد كل اختبار</li>
+          </ul>
+        </div>
+        <div class="col-md-4 text-center">
+          <div class="bg-white rounded-4 shadow p-2 d-inline-block border border-2 border-primary-subtle"
+            style="background: linear-gradient(120deg, #e3f0ff 60%, #f8fafc 100%);">
+            <img src="./img/quiz.png" alt="Quiz Intro" class="img-fluid rounded-3 shadow" style="max-height:180px;">
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="row justify-content-center">
+      <div class="col-lg-4 mb-4">
+        <div class="card shadow-lg border-0 rounded-4 mb-4">
+          <div class="card-header bg-primary bg-gradient text-white fw-bold text-center rounded-top-4 fs-5">إحصائيات
+            اختباراتك</div>
+          <div class="card-body">
+            <div id="subject-dashboard">
+              <div class="mb-3">
+                <label class="form-label">المادة المختارة:</label>
+                <span id="dashboard-subject" class="fw-bold text-primary">---</span>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">عدد الاختبارات المنجزة:</label>
+                <span id="dashboard-attempts" class="fw-bold">0</span>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">أفضل نتيجة:</label>
+                <span id="dashboard-best" class="fw-bold text-success">---</span>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">آخر نتيجة:</label>
+                <span id="dashboard-last" class="fw-bold text-info">---</span>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">متوسط النتيجة:</label>
+                <span id="dashboard-avg" class="fw-bold text-warning">---</span>
+              </div>
+              <div id="dashboard-chart" style="height: 120px;">
+                <canvas id="dashboardChartCanvas" width="250" height="100"></canvas>
+              </div>
+              <button class="btn btn-outline-primary btn-sm mt-3 w-100" id="export-stats-btn"><i
+                  class="fas fa-file-export me-1"></i>تصدير نتائج المادة</button>
+              <button class="btn btn-outline-danger btn-sm mt-2 w-100" id="clear-stats-btn"><i
+                  class="fas fa-trash me-1"></i>حذف جميع النتائج</button>
+            </div>
+          </div>
+        </div>
+        <div class="card shadow border-0 rounded-4">
+          <div class="card-header bg-secondary bg-gradient text-white fw-bold text-center rounded-top-4 fs-6">سجل
+            اختباراتك الأخيرة</div>
+          <div class="card-body">
+            <ul id="recent-quizzes-list" class="list-group small"></ul>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-8">
+        <div class="card shadow-lg border-0 rounded-4 mb-4">
+          <div
+            class="card-header bg-primary bg-gradient text-white fw-bold d-flex justify-content-between align-items-center rounded-top-4 fs-5">
+            <span>اختر الصف والترم والمادة لبدء الاختبار</span>
+            <button class="btn btn-outline-light btn-sm border-0" id="reset-quiz-btn" style="display:none"><i
+                class="fas fa-redo"></i> اختبار جديد</button>
+          </div>
+          <div class="card-body">
+            <form id="quiz-select-form" class="row g-4 align-items-end mb-4">
+              <div class="col-md-4">
+                <label for="quiz-grade" class="form-label fw-semibold">الصف الدراسي</label>
+                <select class="form-select rounded-3 shadow-sm" id="quiz-grade" required>
+                  <option value="">اختر الصف</option>
+                  <option value="grade1">أولى ثانوي</option>
+                  <option value="grade2">ثانية ثانوي</option>
+                  <option value="grade3">ثالثة ثانوي</option>
+                </select>
+              </div>
+              <div class="col-md-4">
+                <label for="quiz-term" class="form-label fw-semibold">الترم</label>
+                <select class="form-select rounded-3 shadow-sm" id="quiz-term" required>
+                  <option value="">اختر الترم</option>
+                  <option value="1">الترم الأول</option>
+                  <option value="2">الترم الثاني</option>
+                </select>
+              </div>
+              <div class="col-md-4">
+                <label for="quiz-subject" class="form-label fw-semibold">المادة</label>
+                <select class="form-select rounded-3 shadow-sm" id="quiz-subject" required>
+                  <option value="">اختر المادة</option>
+                  <option value="math">الرياضيات</option>
+                  <option value="physics">الفيزياء</option>
+                  <option value="arabic">اللغة العربية</option>
+                  <option value="english">اللغة الإنجليزية</option>
+                </select>
+              </div>
+              <div class="col-12 text-center">
+                <button type="submit" class="btn btn-success btn-lg mt-3 px-5 fs-5 rounded-pill shadow"><i
+                    class="fas fa-play ms-2"></i> ابدأ الاختبار</button>
+              </div>
+            </form>
+            <div id="quiz-area" style="display:none">
+              <form id="quiz-form">
+                <div id="quiz-questions"></div>
+                <div class="d-grid mt-4">
+                  <button type="submit" class="btn btn-primary btn-lg rounded-pill shadow"><i
+                      class="fas fa-paper-plane ms-2"></i> إرسال الإجابات</button>
+                </div>
+              </form>
+              <button class="btn btn-outline-info mt-3 w-100 rounded-pill shadow-sm" id="review-answers-btn"
+                style="display:none"><i class="fas fa-eye"></i> مراجعة الإجابات</button>
+            </div>
+            <div id="quiz-result" class="alert alert-info mt-4 text-center fw-bold rounded-3 shadow-sm"
+              style="display:none"></div>
+            <div id="quiz-progress" class="progress mt-4 rounded-pill shadow-sm" style="height: 20px; display:none;">
+              <div class="progress-bar progress-bar-striped progress-bar-animated bg-success" role="progressbar"
+                style="width:0%" id="quiz-progress-bar"></div>
+            </div>
+            <div class="text-center mt-3" id="print-result-area" style="display:none;">
+              <button class="btn btn-outline-dark rounded-pill shadow-sm" id="print-result-btn"><i
+                  class="fas fa-print"></i> طباعة نتيجتك</button>
+            </div>
+          </div>
+        </div>
+        <div class="text-center mt-4" id="share-result-area" style="display:none;">
+          <button class="btn btn-success rounded-pill shadow-sm" id="copy-result-btn"><i class="fas fa-copy"></i> نسخ
+            نتيجتك ومشاركتها</button>
+          <span id="copy-result-msg" class="ms-2 text-success" style="display:none;">تم النسخ!</span>
+        </div>
+      </div>
+    </div>
+    <!-- سكشن تلخيص PDF وصناعة أسئلة بذكاء اصطناعي -->
+    <section class="container mb-5 animate__animated animate__fadeIn ai-quiz-section"
+      style="background:linear-gradient(120deg,#e0e7ff 0%,#fff 100%);border-radius:2em;box-shadow:0 4px 24px #2563eb11;padding:2.5rem 1.5rem;">
+      <h2 class="section-title">تلخيص ملف PDF وصناعة أسئلة بذكاء اصطناعي</h2>
+      <form id="ai-quiz-form" enctype="multipart/form-data"
+        style="display:flex;flex-wrap:wrap;gap:1.2em;align-items:center;">
+        <input type="file" id="pdf-file" name="pdf" accept="application/pdf" class="form-control"
+          style="max-width:300px;">
+        <button type="submit" class="btn btn-primary">تلخيص وصناعة أسئلة</button>
+      </form>
+      <div id="ai-quiz-loader" style="display:none;margin:1.5em 0;text-align:center;">
+        <div class="spinner-border text-primary" role="status"><span class="visually-hidden">جاري المعالجة...</span>
+        </div>
+        <div style="margin-top:0.7em;color:#2563eb;">جاري معالجة الملف بالذكاء الاصطناعي...</div>
+      </div>
+      <div id="ai-quiz-result" style="margin-top:2em;"></div>
+      <div class="alert alert-info mt-4" style="max-width:600px;">يمكنك رفع ملخص أو درس PDF وسيقوم الذكاء الاصطناعي
+        بتلخيصه وصناعة أسئلة تفاعلية منه تلقائيًا!</div>
+    </section>
+    <script>
+      document.addEventListener('DOMContentLoaded', function () {
+        const form = document.getElementById('ai-quiz-form');
+        const fileInput = document.getElementById('pdf-file');
+        const loader = document.getElementById('ai-quiz-loader');
+        const result = document.getElementById('ai-quiz-result');
+        if (form && fileInput && loader && result) {
+          form.onsubmit = async function (e) {
+            e.preventDefault();
+            if (!fileInput.files[0]) {
+              result.innerHTML = '<div class="alert alert-danger">يرجى اختيار ملف PDF أولاً.</div>';
+              return;
+            }
+            loader.style.display = 'block';
+            result.innerHTML = '';
+            const formData = new FormData();
+            formData.append('pdf', fileInput.files[0]);
+            try {
+              const res = await fetch('quiz-ai.php', { method: 'POST', body: formData });
+              const data = await res.json();
+              loader.style.display = 'none';
+              if (data.success) {
+                result.innerHTML = `<div class='mb-4'><h4>التلخيص:</h4><div class='alert alert-success'>${data.summary}</div></div>`;
+                if (data.questions && data.questions.length) {
+                  let qHtml = '<h4>أسئلة مقترحة:</h4>';
+                  data.questions.forEach((q, i) => {
+                    qHtml += `<div class='card mb-3'><div class='card-body'><b>س${i + 1}:</b> ${q.question}<br>`;
+                    if (q.choices) {
+                      qHtml += '<ul>';
+                      q.choices.forEach(c => { qHtml += `<li>${c}</li>`; });
+                      qHtml += '</ul>';
+                    }
+                    if (q.answer) qHtml += `<div class='text-success'>الإجابة: ${q.answer}</div>`;
+                    qHtml += '</div></div>';
+                  });
+                  result.innerHTML += qHtml;
+                }
+              } else {
+                result.innerHTML = `<div class='alert alert-danger'>${data.message || 'حدث خطأ أثناء معالجة الملف.'}</div>`;
+              }
+            } catch (err) {
+              loader.style.display = 'none';
+              result.innerHTML = '<div class="alert alert-danger">تعذر الاتصال بالخادم أو حدث خطأ غير متوقع.</div>';
+            }
+          };
+        }
+      });
+    </script>
+    <!-- نهاية سكشن تلخيص PDF -->
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer-modern py-5 mt-5">
+    <div class="container">
+      <div class="row g-4 align-items-stretch">
+        <div class="col-lg-3 col-md-6 mb-4 mb-lg-0">
+          <h3 class="fs-5 fw-bold mb-3">عن الموقع</h3>
+          <p class="footer-desc mb-3">Masar منصة تعليمية متخصصة في تقديم دروس الثانوية العامة بطريقة مبسطة ومجانية.</p>
+          <div class="d-flex gap-3 social-icons">
+            <a href="#" class="footer-icon" aria-label="فيسبوك"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="footer-icon" aria-label="تويتر"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="footer-icon" aria-label="انستجرام"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="footer-icon" aria-label="يوتيوب"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6 mb-4 mb-lg-0">
+          <h3 class="fs-5 fw-bold mb-3">روابط سريعة</h3>
+          <ul class="list-unstyled footer-links">
+            <li class="mb-2"><a href="index.html">الرئيسية</a></li>
+            <li class="mb-2"><a href="course-details.html">الكورسات</a></li>
+            <li class="mb-2"><a href="teachers.html">المدرسين</a></li>
+            <li class="mb-2"><a href="about.html">عن الموقع</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3 col-md-6 mb-4 mb-lg-0">
+          <h3 class="fs-5 fw-bold mb-3">المواد الدراسية</h3>
+          <ul class="list-unstyled footer-links">
+            <li class="mb-2"><a href="course-details.html">اللغة العربية</a></li>
+            <li class="mb-2"><a href="course-details.html">اللغة الإنجليزية</a></li>
+            <li class="mb-2"><a href="course-details.html">الرياضيات</a></li>
+            <li class="mb-2"><a href="course-details.html">الفيزياء</a></li>
+            <li class="mb-2"><a href="course-details.html">الكيمياء</a></li>
+            <li class="mb-2"><a href="course-details.html">الأحياء</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <h3 class="fs-5 fw-bold mb-3">اتصل بنا</h3>
+          <ul class="list-unstyled footer-contact text-muted mb-3">
+            <li class="mb-2"><i class="fas fa-envelope ms-2"></i>masarteam@gmail.com</li>
+            <li class="mb-2"><i class="fas fa-phone ms-2"></i>+20 1101970882</li>
+            <li class="mb-2"><i class="fas fa-map-marker-alt ms-2"></i>بني سويف - مصر</li>
+          </ul>
+          <div class="newsletter-box mt-3">
+            <h4 class="fs-6 fw-semibold mb-2">اشترك في النشرة البريدية</h4>
+            <div class="input-group">
+              <input type="email" class="form-control newsletter-input" placeholder="أدخل بريدك الإلكتروني">
+              <button class="btn btn-primary newsletter-btn">اشتراك</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="text-center mt-5">
+        <small id="current-year"></small> &copy; Masar. جميع الحقوق محفوظة.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Custom JS -->
+
+  <script src="quize.js"></script>
+  <script src="script.js"></script>
+  <script src="about.js"></script>
+  <script src="student-dashboard.js"></script>
+  <script>
+    // تحقق من تسجيل الدخول
+    const profile = localStorage.getItem('studentProfile');
+    if (profile) {
+      // إظهار الشريط الجانبي الاحترافي
+      document.getElementById('auth-sidebar').style.display = 'block';
+      document.getElementById('auth-sidebar').innerHTML = `
+        <aside class="sidebar bg-light shadow rounded-4 p-4 mb-4">
+          <div class="d-flex align-items-center mb-3">
+            <img src="${JSON.parse(profile).avatar || './img/user.png'}" alt="Avatar" class="rounded-circle me-3" width="60" height="60" style="object-fit:cover;">
+            <div>
+              <div class="fw-bold text-primary">${JSON.parse(profile).name}</div>
+              <div class="small text-muted">${JSON.parse(profile).email || ''}</div>
+            </div>
+          </div>
+          <ul class="list-unstyled mb-0">
+            <li class="mb-2"><a href="student-dashboard.html" class="text-decoration-none"><i class="fas fa-id-badge text-primary me-2"></i>لوحة التحكم</a></li>
+            <li class="mb-2"><a href="course-details.html" class="text-decoration-none"><i class="fas fa-book text-primary me-2"></i>كورساتي</a></li>
+            <li class="mb-2"><a href="quize.html" class="text-decoration-none"><i class="fas fa-clipboard-list text-primary me-2"></i>اختباراتي</a></li>
+            <li class="mb-2"><a href="#" class="text-danger text-decoration-none" id="sidebar-logout-link"><i class="fas fa-sign-out-alt me-2"></i>تسجيل الخروج</a></li>
+          </ul>
+        </aside>
+      `;
+      document.getElementById('sidebar-logout-link').onclick = function (e) {
+        e.preventDefault();
+        if (confirm('هل تريد تسجيل الخروج؟')) {
+          localStorage.removeItem('studentProfile');
+          window.location.href = 'login.html';
+        }
+      };
+    }
+  </script>
+  <script src="profile-dropdown.js"></script>
+
+</body>
+
+</html>

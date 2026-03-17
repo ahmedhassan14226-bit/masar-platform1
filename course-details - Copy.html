@@ -1,0 +1,9 @@
+<script>
+    // تحقق من تسجيل الدخول
+    const profile = localStorage.getItem('studentProfile');
+    if (!profile) {
+        window.location.href = 'login.html';
+    }
+</script>
+<!-- ... existing code ... -->
+ 

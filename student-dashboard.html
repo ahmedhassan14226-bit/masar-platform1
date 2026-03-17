@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لوحة تحكم الطالب - منصة Masar</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="dark-mode.css">
+  <link rel="stylesheet" href="student-dashboard.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+</head>
+
+<body>
+  <!-- Header -->
+  <header class="navbar navbar-expand-lg navbar-light custom-navbar sticky-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold text-primary" href="index.html">
+        <img src="./img/logo.png" alt="Msar Logo">Masar
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="index.html">الرئيسية</a></li>
+          <li class="nav-item"><a class="nav-link" href="course-details.html">الكورسات</a></li>
+          <li class="nav-item"><a class="nav-link" href="teachers.html">المدرسين</a></li>
+          <li class="nav-item"><a class="nav-link" href="quize.html">اختبارات</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">عن الموقع</a></li>
+        </ul>
+        <!-- منطقة المصادقة: سيتم استبدالها بالشريط الجانبي بعد تسجيل الدخول -->
+        <div class="d-flex align-items-center" id="header-auth-area">
+          <div class="dropdown" id="profile-dropdown-container" style="display: inline-block;">
+            <button class="btn btn-profile-dropdown d-flex align-items-center gap-2 dropdown-toggle" type="button"
+              id="profileDropdown" data-bs-toggle="dropdown" aria-expanded="false" style="position:relative;">
+              <img src="./img/user.png" alt="Avatar" id="header-profile-avatar"
+                class="rounded-circle border border-2 border-primary shadow-sm" width="38" height="38"
+                style="object-fit:cover;transition:box-shadow .2s;">
+              <span id="header-profile-name" class="fw-bold text-primary profile-name-animated"
+                style="font-size:1.08em;opacity:0;max-width:0;overflow:hidden;white-space:nowrap;transition:all .35s cubic-bezier(.4,2,.6,1);">اسم
+                الطالب</span>
+              <span class="menu-bar ms-2" id="header-menu-bar"
+                style="display:inline-block;width:28px;height:28px;cursor:pointer;position:relative;">
+                <span
+                  style="display:block;width:22px;height:3px;background:#2563eb;border-radius:2px;margin:5px 0 0 3px;transition:.2s;"></span>
+                <span
+                  style="display:block;width:18px;height:3px;background:#2563eb;border-radius:2px;margin:5px 0 0 7px;transition:.2s;"></span>
+                <span
+                  style="display:block;width:14px;height:3px;background:#2563eb;border-radius:2px;margin:5px 0 0 11px;transition:.2s;"></span>
+              </span>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-profile text-end animate__animated animate__fadeIn"
+              aria-labelledby="profileDropdown" style="min-width:220px;">
+              <li class="text-center py-2">
+                <img src="./img/user.png" id="dropdown-profile-avatar"
+                  class="rounded-circle border border-2 border-primary shadow mb-1" width="54" height="54"
+                  style="object-fit:cover;">
+                <div class="fw-bold mt-1" id="dropdown-profile-name">اسم الطالب</div>
+                <div class="small text-muted" id="dropdown-profile-email">email@email.com</div>
+              </li>
+              <li>
+                <hr class="dropdown-divider">
+              </li>
+              <li><a class="dropdown-item" href="#overview" onclick="showDashboardSection('overview')"><i
+                    class="fas fa-home me-2 text-primary"></i> لوحة التحكم</a></li>
+              <li><a class="dropdown-item" href="#courses" onclick="showDashboardSection('courses')"><i
+                    class="fas fa-book me-2 text-success"></i> كورساتي</a></li>
+              <li><a class="dropdown-item" href="#tasks" onclick="showDashboardSection('tasks')"><i
+                    class="fas fa-tasks me-2 text-warning"></i> اختباراتي</a></li>
+              <li><a class="dropdown-item" href="#settings" onclick="showDashboardSection('settings')"><i
+                    class="fas fa-cog me-2 text-secondary"></i> الإعدادات</a></li>
+              <li><a class="dropdown-item" href="#" id="change-avatar-menu"><i class="fas fa-camera me-2 text-info"></i>
+                  تغيير الصورة</a></li>
+              <li>
+                <hr class="dropdown-divider">
+              </li>
+              <li><a class="dropdown-item text-danger" href="login.html" id="header-logout-btn"><i
+                    class="fas fa-sign-out-alt me-2"></i> تسجيل الخروج</a></li>
+            </ul>
+          </div>
+          <input type="file" id="header-avatar-input" accept="image/*" class="d-none">
+          <style>
+            .btn-profile-dropdown {
+              background: #fff;
+              border-radius: 2em;
+              border: 1.5px solid #e3f0ff;
+              box-shadow: 0 2px 8px #2563eb11;
+              padding: 0.2em 1em 0.2em 0.7em;
+              transition: box-shadow .2s, border .2s;
+            }
+
+            .btn-profile-dropdown:hover,
+            .btn-profile-dropdown:focus {
+              box-shadow: 0 4px 16px #2563eb22;
+              border: 1.5px solid #2563eb;
+            }
+
+            .btn-profile-dropdown:hover .profile-name-animated,
+            .btn-profile-dropdown:focus .profile-name-animated {
+              opacity: 1;
+              max-width: 200px;
+              padding-right: 8px;
+            }
+
+            .profile-name-animated {
+              opacity: 0;
+              max-width: 0;
+              overflow: hidden;
+              white-space: nowrap;
+              transition: all .35s cubic-bezier(.4, 2, .6, 1);
+            }
+
+            .btn-profile-dropdown:focus .profile-name-animated {
+              opacity: 1;
+              max-width: 200px;
+              padding-right: 8px;
+            }
+
+            .menu-bar span {
+              display: block;
+            }
+
+            .dropdown-menu-profile {
+              border-radius: 1.2em;
+              box-shadow: 0 4px 24px #2563eb22;
+              border: 1.5px solid #e3f0ff;
+              padding-top: 0.5em;
+              padding-bottom: 0.5em;
+            }
+
+            .dropdown-menu-profile .dropdown-item {
+              border-radius: 0.7em;
+              font-size: 1.04em;
+              transition: background .15s;
+            }
+
+            .dropdown-menu-profile .dropdown-item:hover {
+              background: #e3f0ff;
+              color: #1746a2;
+            }
+          </style>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="dashboard-container bg-light rounded-4 shadow-lg p-0 mt-4 mb-5 animate__animated animate__fadeIn"
+    style="min-height:80vh; display:flex; box-shadow:0 8px 32px #2563eb22; overflow:hidden;">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <button class="sidebar-toggle" id="sidebar-toggle" title="إظهار/إخفاء القائمة" aria-label="إظهار/إخفاء القائمة"
+        aria-expanded="false">
+        <i class="fas fa-bars"></i>
+      </button>
+      <div class="sidebar-profile text-center py-4 border-bottom border-2">
+        <img src="./img/user.png" alt="صورة الطالب"
+          class="sidebar-avatar rounded-circle border border-3 border-primary shadow mb-2" width="70" height="70"
+          style="object-fit:cover;">
+        <div class="sidebar-name fw-bold fs-5 text-pold">الاسم</div>
+
+      </div>
+      <nav class="sidebar-nav d-flex flex-column gap-2 mt-4">
+        <a href="#overview" class="active nav-link rounded-pill px-3 py-2"><i class="fas fa-home me-2"></i> <span>نظرة
+            عامة</span></a>
+        <a href="#courses" class="nav-link rounded-pill px-3 py-2"><i class="fas fa-book me-2"></i>
+          <span>كورساتي</span></a>
+        <a href="#tasks" class="nav-link rounded-pill px-3 py-2"><i class="fas fa-tasks me-2"></i>
+          <span>الواجبات</span></a>
+        <a href="#certificates" class="nav-link rounded-pill px-3 py-2"><i class="fas fa-certificate me-2"></i>
+          <span>الشهادات</span></a>
+        <a href="#messages" class="nav-link rounded-pill px-3 py-2"><i class="fas fa-envelope me-2"></i>
+          <span>الرسائل</span></a>
+        <a href="#calendar" class="nav-link rounded-pill px-3 py-2"><i class="fas fa-calendar-alt me-2"></i> <span>جدول
+            اليوم</span></a>
+        <a href="#settings" class="nav-link rounded-pill px-3 py-2"><i class="fas fa-cog me-2"></i>
+          <span>الإعدادات</span></a>
+      </nav>
+    </aside>
+    <!-- Main Content -->
+    <div class="main-area flex-grow-1" id="main-area" style="overflow-y:auto; background:transparent;">
+      <!-- Dashboard Pages -->
+      <main class="dashboard-content">
+        <!-- نظرة عامة عصرية واحترافية -->
+        <section class="dashboard-page" id="overview" style="display:block;">
+          <!-- شريط تنقل علوي للأقسام -->
+
+          <!-- بيانات الطالب -->
+          <div
+            class="overview-header d-flex align-items-center justify-content-between mb-4 animate__animated animate__fadeIn">
+            <div class="d-flex align-items-center gap-3">
+              <img src="./img/user.png" alt="صورة الطالب"
+                class="overview-avatar rounded-circle border border-2 border-primary shadow" width="60" height="60"
+                id="overview-student-avatar" style="object-fit:cover; ">
+              <div>
+                <div class="fw-bold fs-5" id="overview-student-name">اسم الطالب</div>
+
+                <div class="text-muted small" id="overview-student-email">email@email.com</div>
+
+              </div>
+            </div>
+            <a href="#settings" class="btn btn-outline-primary dashboard-link" data-target="settings"><i
+                class="fas fa-cog"></i> إعدادات الحساب</a>
+          </div>
+
+          <!-- كاردات عصرية للأقسام الرئيسية -->
+          <div class="overview-cards row g-3 mb-4 justify-content-center align-items-stretch flex-nowrap"
+            style="overflow-x:auto;">
+            <div class="col-md-3" style="min-width:260px;max-width:300px;" id="overview-courses-card">
+              <div
+                class="overview-card card h-100 p-3 text-center shadow-sm border-0 d-flex flex-column justify-content-between bg-gradient-primary position-relative overflow-hidden animate__animated animate__fadeInUp">
+                <div class="ribbon ribbon-top-left bg-primary text-white">كورساتي</div>
+                <div class="overview-icon mb-2 animate__animated animate__pulse animate__infinite"><i
+                    class="fas fa-book fa-2x text-primary"></i></div>
+                <div class="overview-title fw-bold mb-1">كورساتي</div>
+                <div class="overview-value fs-2 fw-bolder text-primary mb-2" id="overview-courses-count">0</div>
+                <div class="overview-action text-primary small mb-2">أحدث الكورسات:</div>
+                <div id="overview-courses-mini-list" class="mb-2"></div>
+                <a href="#courses" class="btn btn-outline-primary w-100 mt-auto rounded-pill dashboard-link"
+                  data-target="courses"><span>عرض الكل</span> <i
+                    class="fas fa-arrow-left ms-2 animate__animated animate__fadeInLeft"></i></a>
+              </div>
+            </div>
+            <div class="col-md-3" style="min-width:260px;max-width:300px;" id="overview-tasks-card">
+              <div
+                class="overview-card card h-100 p-3 text-center shadow-sm border-0 d-flex flex-column justify-content-between bg-gradient-success position-relative overflow-hidden animate__animated animate__fadeInUp animate__delay-1s">
+                <div class="ribbon ribbon-top-left bg-success text-white">واجباتي</div>
+                <div class="overview-icon mb-2 animate__animated animate__bounce animate__infinite"><i
+                    class="fas fa-tasks fa-2x text-success"></i></div>
+                <div class="overview-title fw-bold mb-1">واجباتي</div>
+                <div class="overview-value fs-2 fw-bolder text-success mb-2" id="overview-tasks-count">0</div>
+                <div class="progress mb-2" style="height:8px;background:#e9ecef;">
+                  <div id="tasks-progress-bar" class="progress-bar bg-success" style="width:0%;transition:width 0.7s;">
+                  </div>
+                </div>
+                <div class="overview-action text-success small mb-2">أحدث الواجبات:</div>
+                <div id="overview-tasks-mini-list" class="mb-2"></div>
+                <a href="#tasks" class="btn btn-outline-success w-100 mt-auto rounded-pill dashboard-link"
+                  data-target="tasks"><span>عرض الكل</span> <i
+                    class="fas fa-arrow-left ms-2 animate__animated animate__fadeInLeft"></i></a>
+              </div>
+            </div>
+            <div class="col-md-3" style="min-width:260px;max-width:300px;" id="overview-certificates-card">
+              <div
+                class="overview-card card h-100 p-3 text-center shadow-sm border-0 d-flex flex-column justify-content-between bg-gradient-warning position-relative overflow-hidden animate__animated animate__fadeInUp animate__delay-2s">
+                <div class="ribbon ribbon-top-left bg-warning text-dark">شهاداتي</div>
+                <div class="overview-icon mb-2 animate__animated animate__tada animate__infinite"><i
+                    class="fas fa-certificate fa-2x text-warning"></i></div>
+                <div class="overview-title fw-bold mb-1">شهاداتي</div>
+                <div class="overview-value fs-2 fw-bolder text-warning mb-2" id="overview-certificates-count">0</div>
+                <div class="overview-action text-warning small mb-2">أحدث الشهادات:</div>
+                <div id="overview-certificates-mini-list" class="mb-2"></div>
+                <a href="#certificates" class="btn btn-outline-warning w-100 mt-auto rounded-pill dashboard-link"
+                  data-target="certificates"><span>عرض الكل</span> <i
+                    class="fas fa-arrow-left ms-2 animate__animated animate__fadeInLeft"></i></a>
+              </div>
+            </div>
+            <div class="col-md-3" style="min-width:260px;max-width:300px;" id="overview-messages-card">
+              <div
+                class="overview-card card h-100 p-3 text-center shadow-sm border-0 d-flex flex-column justify-content-between bg-gradient-info position-relative overflow-hidden animate__animated animate__fadeInUp animate__delay-3s">
+                <div class="ribbon ribbon-top-left bg-info text-white">الرسائل</div>
+                <div class="overview-icon mb-2 animate__animated animate__heartBeat animate__infinite"><i
+                    class="fas fa-envelope fa-2x text-info"></i></div>
+                <div class="overview-title fw-bold mb-1">الرسائل</div>
+                <div class="overview-value fs-2 fw-bolder text-info mb-2" id="overview-messages-count"><span
+                    class="badge bg-danger" id="messages-new-badge">0</span></div>
+                <div class="overview-action text-info small mb-2">أحدث الرسائل:</div>
+                <div id="overview-messages-mini-list" class="mb-2"></div>
+                <a href="#messages" class="btn btn-outline-info w-100 mt-auto rounded-pill dashboard-link"
+                  data-target="messages"><span>صندوق الرسائل</span> <i
+                    class="fas fa-arrow-left ms-2 animate__animated animate__fadeInLeft"></i></a>
+                <button class="btn btn-info btn-sm mt-2" onclick="showSendMessageModal()"><i
+                    class="fas fa-paper-plane"></i> إرسال رسالة جديدة</button>
+              </div>
+            </div>
+
+          </div>
+          <!-- أحدث العناصر: كورسات/واجبات/شهادات بشكل أفقي عصري -->
+          <div class="overview-latest-section row g-4 mb-4">
+            <div class="col-lg-6">
+              <div class="card shadow-sm h-100 animate__animated animate__fadeIn animate__delay-1s">
+                <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+                  <span><i class="fas fa-list-ul me-2"></i>أحدث الكورسات</span>
+                  <a href="#courses" class="text-white dashboard-link" data-target="courses">عرض الكل</a>
+                </div>
+                <div class="card-body p-3">
+                  <div class="d-flex flex-row gap-2 overflow-auto" id="overview-latest-courses"
+                    style="scrollbar-width:thin;">
+                    <!-- سيتم تعبئة أحدث الكورسات ديناميكياً -->
+                  </div>
+                  <button class="btn btn-outline-success btn-sm mt-3 dashboard-link" data-target="courses"><i
+                      class="fas fa-plus"></i> إضافة كورس</button>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-6">
+              <div class="card shadow-sm h-100 animate__animated animate__fadeIn animate__delay-1s">
+                <div class="card-header bg-success text-white d-flex justify-content-between align-items-center">
+                  <span><i class="fas fa-tasks me-2"></i>أحدث الواجبات</span>
+                  <a href="#tasks" class="text-white dashboard-link" data-target="tasks">عرض الكل</a>
+                </div>
+                <div class="card-body p-3">
+                  <div class="d-flex flex-row gap-2 overflow-auto" id="overview-latest-tasks"
+                    style="scrollbar-width:thin;">
+                    <!-- أحدث الواجبات تظهر هنا -->
+                  </div>
+                  <button class="btn btn-outline-primary btn-sm mt-3 dashboard-link" data-target="tasks"
+                    id="overview-add-task-btn"><i class="fas fa-plus"></i> إضافة مهمة</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="overview-latest-section row g-4 mb-4">
+            <div class="col-lg-6">
+              <div class="card shadow-sm h-100 animate__animated animate__fadeIn animate__delay-2s">
+                <div class="card-header bg-warning text-dark d-flex justify-content-between align-items-center">
+                  <span><i class="fas fa-certificate me-2"></i>أحدث الشهادات</span>
+                  <a href="#certificates" class="text-dark dashboard-link" data-target="certificates">عرض الكل</a>
+                </div>
+                <div class="card-body p-3">
+                  <div class="d-flex flex-row gap-2 overflow-auto" id="overview-latest-certificates"
+                    style="scrollbar-width:thin;">
+                    <!-- أحدث الشهادات تظهر هنا -->
+                  </div>
+                  <button class="btn btn-outline-warning btn-sm mt-3 dashboard-link" data-target="certificates"><i
+                      class="fas fa-plus"></i> إضافة شهادة</button>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-6">
+              <div class="card shadow-sm h-100 animate__animated animate__fadeIn animate__delay-2s">
+                <div class="card-header bg-info text-white d-flex justify-content-between align-items-center">
+                  <span><i class="fas fa-bell me-2"></i>الإشعارات الجديدة</span>
+                  <a href="#messages" class="text-white dashboard-link" data-target="messages">عرض الكل</a>
+                </div>
+                <div class="card-body p-3">
+                  <ul class="list-group list-group-flush" id="overview-latest-notifications">
+                    <!-- أحدث الإشعارات تظهر هنا -->
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+          <script>
+            // تفعيل زر إضافة مهمة ليعمل في كل من نظرة عامة والواجبات
+            document.addEventListener('DOMContentLoaded', function () {
+              var overviewAddTaskBtn = document.getElementById('overview-add-task-btn');
+              if (overviewAddTaskBtn) {
+                overviewAddTaskBtn.addEventListener('click', function (e) {
+                  // هنا يمكنك وضع منطق إضافة مهمة أو فتح مودال إضافة مهمة
+                  // مثال:
+                  // showAddTaskModal();
+                  // أو أي منطق آخر حسب مشروعك
+                });
+              }
+            });
+          </script>
+          <!-- أزرار سريعة عصرية -->
+          <div
+            class="d-flex flex-wrap gap-3 justify-content-center mt-5 animate__animated animate__fadeInUp animate__delay-3s">
+            <button class="btn btn-primary px-4 py-2 rounded-pill dashboard-link" data-target="courses"
+              id="quick-add-course"><i class="fas fa-plus"></i> إضافة كورس جديد</button>
+            <button class="btn btn-success px-4 py-2 rounded-pill dashboard-link" data-target="tasks"
+              id="quick-add-task"><i class="fas fa-plus"></i> إضافة مهمة</button>
+            <button class="btn btn-warning px-4 py-2 rounded-pill dashboard-link" data-target="certificates"
+              id="quick-add-certificate"><i class="fas fa-plus"></i> إضافة شهادة</button>
+            <button class="btn btn-info px-4 py-2 rounded-pill dashboard-link" data-target="messages"
+              id="quick-add-message"><i class="fas fa-plus"></i> إرسال رسالة</button>
+          </div>
+        </section>
+        <!-- كورساتي -->
+        <section class="dashboard-page" id="courses" style="display:none;">
+          <div class="section-title d-flex justify-content-between align-items-center">
+            كورساتي المسجلة
+            <button class="btn btn-success btn-sm" id="add-course-btn"><i class="fas fa-plus"></i> إضافة كورس</button>
+          </div>
+          <div class="courses-list" id="courses-list">
+            <!-- الكورسات ستظهر هنا ديناميكياً -->
+          </div>
+        </section>
+        <!-- الواجبات -->
+        <section class="dashboard-page" id="tasks" style="display:none;">
+          <div class="section-title d-flex justify-content-between align-items-center">
+            جدول الواجبات والاختبارات
+            <button class="btn btn-primary btn-sm" id="add-task-btn"><i class="fas fa-plus"></i> إضافة مهمة</button>
+
+          </div>
+          <div class="table-responsive">
+            <table class="table table-bordered text-center bg-white shadow-sm rounded-4" id="tasks-table">
+              <thead class="table-primary">
+                <tr>
+                  <th>المهمة</th>
+                  <th>المادة</th>
+                  <th>التاريخ</th>
+                  <th>الحالة</th>
+                  <th>إجراء</th>
+                </tr>
+
+              </thead>
+              <tbody>
+                <!-- المهام ستظهر هنا ديناميكياً -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <!-- الشهادات -->
+        <section class="dashboard-page" id="certificates" style="display:none;">
+          <div class="section-title d-flex justify-content-between align-items-center">
+            شهاداتك المحصلة
+            <button class="btn btn-info btn-sm" id="add-certificate-btn"><i class="fas fa-plus"></i> إضافة
+              شهادة</button>
+          </div>
+          <div class="certificates-list" id="certificates-list">
+            <!-- الشهادات ستظهر هنا ديناميكياً -->
+          </div>
+        </section>
+        <!-- الرسائل -->
+        <section class="dashboard-page" id="messages" style="display:none;">
+          <!-- Topbar يظهر فقط هنا -->
+          <header class="topbar mb-4" style="display:none;">
+            <div class="topbar-left">
+              <button class="notif-btn" id="notifBtn"><i class="fas fa-bell"></i><span
+                  class="notif-dot"></span></button>
+              <div class="notif-dropdown" id="notifDropdown">
+                <div class="notif-title">الإشعارات</div>
+                <ul class="notif-list">
+                  <li>تم إضافة كورس جديد: <b>فيزياء حديثة</b></li>
+                  <li>لديك اختبار غدًا في <b>الرياضيات</b></li>
+                  <li>تم منحك شهادة <b>كيمياء متقدمة</b></li>
+                </ul>
+              </div>
+            </div>
+            <div class="topbar-center" style="display:none;">
+              <input type="search" class="search-input" placeholder="ابحث عن كورس أو رسالة...">
+            </div>
+            <div class="topbar-right" style="display:none;">
+              <img src="./img/user.png" alt="Avatar" class="topbar-avatar">
+              <div class="topbar-student-info ms-2">
+                <div class="fw-bold" id="messages-student-name">اسم الطالب</div>
+                <div class="text-secondary small" id="messages-student-grade">الصف الدراسي</div>
+              </div>
+            </div>
+          </header>
+          <div class="section-title d-flex align-items-center gap-2 mb-3">
+            <i class="fas fa-envelope text-info fs-4"></i>
+            <span>صندوق الرسائل</span>
+            <span class="badge bg-danger ms-2" id="messages-new-badge-main" style="display:none;"></span>
+            <button class="btn btn-outline-info btn-sm ms-auto" id="filter-new-messages"><i class="fas fa-filter"></i>
+              رسائل جديدة فقط</button>
+          </div>
+          <div class="messages-list-modern mb-3" id="messages-list">
+            <!-- الرسائل ستظهر هنا ديناميكياً -->
+          </div>
+          <form class="mt-3 p-3 rounded-4 shadow-sm bg-light" id="send-message-form">
+            <div class="mb-2">
+              <label class="form-label fw-bold">إرسال رسالة جديدة</label>
+              <textarea class="form-control" rows="2" placeholder="اكتب رسالتك..." id="new-message-text"
+                style="resize:vertical;"></textarea>
+            </div>
+            <button type="submit" class="btn btn-info btn-lg w-100"><i class="fas fa-paper-plane"></i> إرسال</button>
+          </form>
+          <style>
+            .messages-list-modern {
+              display: flex;
+              flex-direction: column;
+              gap: 1rem;
+            }
+
+            .message-card {
+              background: #fff;
+              border-radius: 1.2em;
+              box-shadow: 0 2px 8px #2563eb11;
+              padding: 1rem 1.2rem;
+              display: flex;
+              align-items: flex-start;
+              gap: 1rem;
+              border: 1.5px solid #e3f0ff;
+              position: relative;
+              transition: box-shadow 0.2s, background 0.2s;
+            }
+
+            .message-card.new {
+              background: #e3f0ff;
+              border-color: #2563eb;
+              box-shadow: 0 4px 16px #2563eb22;
+            }
+
+            .message-avatar {
+              width: 48px;
+              height: 48px;
+              border-radius: 50%;
+              object-fit: cover;
+              border: 2px solid #2563eb33;
+              box-shadow: 0 1px 4px #2563eb22;
+            }
+
+            .message-content {
+              flex: 1;
+              min-width: 0;
+            }
+
+            .message-from {
+              font-weight: bold;
+              color: #1746a2;
+              margin-bottom: 0.2em;
+            }
+
+            .message-text {
+              font-size: 1.05em;
+              color: #333;
+              margin-bottom: 0.2em;
+              word-break: break-word;
+            }
+
+            .message-date {
+              font-size: 0.93em;
+              color: #2563ebbb;
+            }
+
+            .message-badge {
+              position: absolute;
+              top: 1rem;
+              left: 1rem;
+              font-size: 0.9em;
+            }
+
+            @media (max-width: 600px) {
+              .message-card {
+                flex-direction: column;
+                align-items: stretch;
+              }
+
+              .message-avatar {
+                margin-bottom: 0.5em;
+              }
+            }
+          </style>
+        </section>
+        <!-- الإعدادات -->
+        <section class="dashboard-page" id="settings" style="display:none;">
+          <div class="section-title mb-4 d-flex align-items-center gap-2">
+            <i class="fas fa-cog text-primary fs-4"></i>
+            <span>إعدادات الحساب</span>
+          </div>
+          <form class="row g-4 bg-white p-4 rounded-4 shadow-sm mx-auto animate__animated animate__fadeIn"
+            style="max-width:520px;" id="settings-form">
+            <div class="col-12 text-center mb-2">
+              <img src="./img/user.png" id="settings-avatar-preview"
+                class="rounded-circle border border-3 border-primary shadow mb-2" width="90" height="90"
+                style="object-fit:cover;">
+              <br>
+              <label class="btn btn-outline-primary btn-sm mt-2" for="settings-avatar-input">
+                <i class="fas fa-camera"></i> تغيير الصورة
+                <input type="file" id="settings-avatar-input" accept="image/*" class="d-none">
+              </label>
+            </div>
+            <div class="col-12">
+              <label class="form-label">اسم الطالب</label>
+              <input type="text" class="form-control form-control-lg rounded-3" id="settings-name" placeholder="اسمك"
+                autocomplete="name">
+            </div>
+            <div class="col-12">
+              <label class="form-label">البريد الإلكتروني</label>
+              <input type="email" class="form-control form-control-lg rounded-3" id="settings-email"
+                placeholder="البريد الإلكتروني" autocomplete="email">
+            </div>
+            <div class="col-12">
+              <label class="form-label">رقم الهاتف</label>
+              <input type="text" class="form-control form-control-lg rounded-3" id="settings-phone"
+                placeholder="رقم الهاتف" autocomplete="tel">
+            </div>
+            <div class="col-12">
+              <label class="form-label">الصف الدراسي</label>
+              <select class="form-select form-select-lg rounded-3" id="settings-grade">
+                <option value="">اختر الصف الدراسي...</option>
+                <option value="1">الصف الأول الثانوي</option>
+                <option value="2">الصف الثاني الثانوي</option>
+                <option value="3">الصف الثالث الثانوي</option>
+              </select>
+            </div>
+            <div class="col-12">
+              <label class="form-label">تغيير كلمة المرور</label>
+              <input type="password" class="form-control form-control-lg rounded-3" id="settings-password"
+                placeholder="كلمة مرور جديدة" autocomplete="new-password">
+            </div>
+            <div class="col-12 d-flex gap-2 flex-wrap">
+              <div class="form-check form-switch flex-fill">
+                <input class="form-check-input" type="checkbox" id="settings-notif" checked>
+                <label class="form-check-label" for="settings-notif">تفعيل الإشعارات</label>
+              </div>
+              <div class="form-check form-switch flex-fill">
+                <input class="form-check-input" type="checkbox" id="settings-darkmode">
+                <label class="form-check-label" for="settings-darkmode">الوضع الليلي</label>
+              </div>
+            </div>
+            <div class="col-12">
+              <label class="form-label">اللغة</label>
+              <select class="form-select form-select-lg rounded-3" id="settings-lang">
+                <option value="ar">العربية</option>
+                <option value="en">English</option>
+              </select>
+            </div>
+            <div class="col-12 d-flex gap-2">
+              <button type="submit" class="btn btn-primary flex-fill py-2 fs-6"><i class="fas fa-save me-2"></i>حفظ
+                التعديلات</button>
+              <button type="button" class="btn btn-outline-danger flex-fill py-2 fs-6" id="delete-account-btn"><i
+                  class="fas fa-trash me-2"></i>حذف الحساب</button>
+            </div>
+            <div class="col-12">
+              <div id="settings-success-msg"
+                class="alert alert-success py-2 text-center animate__animated animate__fadeIn"
+                style="display:none;font-size:1em;">تم حفظ الإعدادات بنجاح!</div>
+              <div id="settings-danger-msg"
+                class="alert alert-danger py-2 text-center animate__animated animate__fadeIn"
+                style="display:none;font-size:1em;">تم حذف الحساب بنجاح!</div>
+            </div>
+          </form>
+        </section>
+        <!-- جدول يومي احترافي -->
+        <section class="dashboard-page" id="calendar" style="display:none;">
+          <div class="section-title d-flex justify-content-between align-items-center">
+            جدول اليوم
+            <button class="btn btn-outline-success btn-sm" id="add-daily-task-btn"><i class="fas fa-plus"></i> إضافة
+              تاسك</button>
+          </div>
+          <div class="table-responsive">
+            <table class="table table-bordered text-center bg-white shadow-sm rounded-4" id="daily-table">
+              <thead class="table-primary">
+                <tr>
+                  <th>الوقت</th>
+                  <th>المهمة</th>
+                  <th>المادة</th>
+                  <th>الحالة</th>
+                  <th>إجراء</th>
+                </tr>
+              </thead>
+              <tbody>
+                <!-- تسكات اليوم ستظهر هنا ديناميكياً -->
+              </tbody>
+            </table>
+          </div>
+          <div id="celebration-gif-container" class="text-center"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer-modern py-5 mt-5">
+    <div class="container">
+      <div class="row g-4 align-items-stretch">
+        <div class="col-lg-3 col-md-6 mb-4 mb-lg-0">
+          <h3 class="fs-5 fw-bold mb-3">عن الموقع</h3>
+          <p class="footer-desc mb-3">Masar منصة تعليمية متخصصة في تقديم دروس الثانوية العامة بطريقة مبسطة ومجانية.</p>
+          <div class="d-flex gap-3 social-icons">
+            <a href="#" class="footer-icon" aria-label="فيسبوك"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="footer-icon" aria-label="تويتر"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="footer-icon" aria-label="انستجرام"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="footer-icon" aria-label="يوتيوب"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6 mb-4 mb-lg-0">
+          <h3 class="fs-5 fw-bold mb-3">روابط سريعة</h3>
+          <ul class="list-unstyled footer-links">
+            <li class="mb-2"><a href="index.html">الرئيسية</a></li>
+            <li class="mb-2"><a href="course-details.html">الكورسات</a></li>
+            <li class="mb-2"><a href="teachers.html">المدرسين</a></li>
+            <li class="mb-2"><a href="about.html">عن الموقع</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3 col-md-6 mb-4 mb-lg-0">
+          <h3 class="fs-5 fw-bold mb-3">المواد الدراسية</h3>
+          <ul class="list-unstyled footer-links">
+            <li class="mb-2"><a href="course-details.html">اللغة العربية</a></li>
+            <li class="mb-2"><a href="course-details.html">اللغة الإنجليزية</a></li>
+            <li class="mb-2"><a href="course-details.html">الرياضيات</a></li>
+            <li class="mb-2"><a href="course-details.html">الفيزياء</a></li>
+            <li class="mb-2"><a href="course-details.html">الكيمياء</a></li>
+            <li class="mb-2"><a href="course-details.html">الأحياء</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <h3 class="fs-5 fw-bold mb-3">اتصل بنا</h3>
+          <ul class="list-unstyled footer-contact text-muted mb-3">
+            <li class="mb-2"><i class="fas fa-envelope ms-2"></i>masarteam@gmail.com</li>
+            <li class="mb-2"><i class="fas fa-phone ms-2"></i>+20 1101970882</li>
+            <li class="mb-2"><i class="fas fa-map-marker-alt ms-2"></i>بني سويف - مصر</li>
+          </ul>
+          <div class="newsletter-box mt-3">
+            <h4 class="fs-6 fw-semibold mb-2">اشترك في النشرة البريدية</h4>
+            <div class="input-group">
+              <input type="email" class="form-control newsletter-input" placeholder="أدخل بريدك الإلكتروني">
+              <button class="btn btn-primary newsletter-btn">اشتراك</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="text-center mt-5">
+        <small id="current-year"></small> &copy; Masar. جميع الحقوق محفوظة.
+      </div>
+    </div>
+  </footer>
+  <!-- Bootstrap JS -->
+  <script src="dark-mode.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="student-dashboard.js"></script>
+  <script src="script.js"></script>
+  <script>
+    
+
+    document.addEventListener('DOMContentLoaded', function () {
+      document.querySelectorAll('.go-to-section-btn').forEach(btn => {
+        btn.addEventListener('click', function (e) {
+          e.preventDefault();
+          const section = this.getAttribute('data-section');
+          if (section) {
+            // Scroll smoothly to the section card
+            const targetCard = document.getElementById(section + '-list') || document.getElementById(section);
+            if (targetCard) {
+              showDashboardSection(section);
+              setTimeout(() => {
+                targetCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              }, 100);
+            } else {
+              showDashboardSection(section);
+            }
+          }
+        });
+      });
+
+      // إظهار الاسم عند الإشارة إلى صورة المستخدم أو شريط القائمة
+      const profileDropdown = document.getElementById('profileDropdown');
+      const profileName = document.getElementById('header-profile-name');
+      const menuBar = document.getElementById('header-menu-bar');
+      if (profileDropdown && profileName && menuBar) {
+        [profileDropdown, menuBar].forEach(el => {
+          el.addEventListener('mouseenter', function () {
+            profileName.style.opacity = '1';
+            profileName.style.maxWidth = '200px';
+            profileName.style.paddingRight = '8px';
+          });
+          el.addEventListener('mouseleave', function () {
+            profileName.style.opacity = '0';
+            profileName.style.maxWidth = '0';
+            profileName.style.paddingRight = '0';
+          });
+        });
+      }
+    });
+
+    // تحديث بيانات الطالب في كل أماكن الواجهة عند حفظ الإعدادات
+    function updateStudentProfileUI(profile) {
+      // تحديث الشريط الجانبي
+      const sidebarAvatar = document.querySelector('.sidebar-avatar');
+      const sidebarName = document.querySelector('.sidebar-name');
+      const sidebarGrade = document.getElementById('sidebar-student-grade');
+      if (sidebarAvatar && profile.avatar) sidebarAvatar.src = profile.avatar;
+      if (sidebarName && profile.name) sidebarName.textContent = profile.name;
+      if (sidebarGrade && profile.grade) sidebarGrade.textContent = profile.grade;
+
+      // تحديث بيانات النظرة العامة
+      const overviewAvatar = document.getElementById('overview-student-avatar');
+      const overviewName = document.getElementById('overview-student-name');
+      const overviewEmail = document.getElementById('overview-student-email');
+      const overviewGrade = document.getElementById('overview-student-grade');
+      if (overviewAvatar && profile.avatar) overviewAvatar.src = profile.avatar;
+      if (overviewName && profile.name) overviewName.textContent = profile.name;
+      if (overviewEmail && profile.email) overviewEmail.textContent = profile.email;
+      if (overviewGrade && profile.grade) overviewGrade.textContent = profile.grade;
+
+      // تحديث اسم الطالب والصف الدراسي في الرسائل
+      const messagesName = document.getElementById('messages-student-name');
+      const messagesGrade = document.getElementById('messages-student-grade');
+      if (messagesName && profile.name) messagesName.textContent = profile.name;
+      if (messagesGrade && profile.grade) messagesGrade.textContent = profile.grade;
+
+      // تحديث الهيدر (dropdown)
+      const headerProfileAvatar = document.getElementById('header-profile-avatar');
+      const headerProfileName = document.getElementById('header-profile-name');
+      if (headerProfileAvatar && profile.avatar) headerProfileAvatar.src = profile.avatar;
+      if (headerProfileName && profile.name) headerProfileName.textContent = profile.name;
+      // تحديث القائمة المنسدلة (dropdown)
+      const dropdownProfileAvatar = document.getElementById('dropdown-profile-avatar');
+      const dropdownProfileName = document.getElementById('dropdown-profile-name');
+      const dropdownProfileEmail = document.getElementById('dropdown-profile-email');
+      if (dropdownProfileAvatar && profile.avatar) dropdownProfileAvatar.src = profile.avatar;
+      if (dropdownProfileName && profile.name) dropdownProfileName.textContent = profile.name;
+      if (dropdownProfileEmail && profile.email) dropdownProfileEmail.textContent = profile.email;
+    }
+
+    // تحميل بيانات الطالب من localStorage وتحديث الواجهة
+    function loadStudentProfile() {
+      let profile = {};
+      try { profile = JSON.parse(localStorage.getItem('studentProfile')) || {}; } catch { profile = {}; }
+      updateStudentProfileUI(profile);
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      loadStudentProfile();
+
+      // عند حفظ الإعدادات
+      const settingsForm = document.getElementById('settings-form');
+      if (settingsForm) {
+        settingsForm.addEventListener('submit', function (e) {
+          setTimeout(() => {
+            let profile = {};
+            try { profile = JSON.parse(localStorage.getItem('studentProfile')) || {}; } catch { profile = {}; }
+            updateStudentProfileUI(profile);
+          }, 200); // تأخير بسيط لضمان حفظ البيانات
+        });
+      }
+
+      // عند تغيير الصورة مباشرة
+      const avatarInput = document.getElementById('settings-avatar-input');
+      if (avatarInput) {
+        avatarInput.addEventListener('change', function (e) {
+          const file = e.target.files[0];
+          if (file) {
+            const reader = new FileReader();
+            reader.onload = function (evt) {
+              let profile = {};
+              try { profile = JSON.parse(localStorage.getItem('studentProfile')) || {}; } catch { profile = {}; }
+              profile.avatar = evt.target.result;
+              localStorage.setItem('studentProfile', JSON.stringify(profile));
+              updateStudentProfileUI(profile);
+            };
+            reader.readAsDataURL(file);
+          }
+        });
+      }
+
+      // تفعيل تغيير الصورة من القائمة المنسدلة في الهيدر
+      const changeAvatarMenu = document.getElementById('change-avatar-menu');
+      const headerAvatarInput = document.getElementById('header-avatar-input');
+      if (changeAvatarMenu && headerAvatarInput) {
+        changeAvatarMenu.onclick = function (e) {
+          e.preventDefault();
+          headerAvatarInput.click();
+        };
+        headerAvatarInput.onchange = function (e) {
+          const file = e.target.files[0];
+          if (file) {
+            const reader = new FileReader();
+            reader.onload = function (evt) {
+              let profile = {};
+              try { profile = JSON.parse(localStorage.getItem('studentProfile')) || {}; } catch { profile = {}; }
+              profile.avatar = evt.target.result;
+              localStorage.setItem('studentProfile', JSON.stringify(profile));
+              updateStudentProfileUI(profile);
+            };
+            reader.readAsDataURL(file);
+          }
+        };
+      }
+    });
+
+    // تفعيل الشريط الجانبي بعد تسجيل الدخول
+    function showStudentSidebar(profile) {
+      document.getElementById('student-sidebar').classList.remove('d-none');
+      document.getElementById('header-auth-area').style.display = 'none';
+      document.getElementById('sidebar-profile-pic').src = profile.avatar || './img/user.png';
+      document.getElementById('sidebar-profile-name').textContent = profile.name || 'اسم الطالب';
+    }
+    function hideStudentSidebar() {
+      document.getElementById('student-sidebar').classList.add('d-none');
+      document.getElementById('header-auth-area').style.display = '';
+    }
+    // مثال: تفعيل الشريط الجانبي بعد تسجيل الدخول
+    function checkStudentLogin() {
+      let profile = {};
+      try { profile = JSON.parse(localStorage.getItem('studentProfile')) || {}; } catch { profile = {}; }
+      if (profile && profile.name) {
+        showStudentSidebar(profile);
+      } else {
+        hideStudentSidebar();
+      }
+    }
+    document.addEventListener('DOMContentLoaded', checkStudentLogin);
+    // تفعيل زر تسجيل الخروج
+    const logoutBtn = document.getElementById('logout-btn');
+    if (logoutBtn) {
+      logoutBtn.onclick = function () {
+        localStorage.removeItem('studentProfile');
+        hideStudentSidebar();
+        window.location.href = 'login.html';
+      };
+    }
+    // تفعيل زر تسجيل الخروج في القائمة المنسدلة
+    const headerLogoutBtn = document.getElementById('header-logout-btn');
+    if (headerLogoutBtn) {
+      headerLogoutBtn.onclick = function () {
+        localStorage.removeItem('studentProfile');
+        hideStudentSidebar();
+        window.location.href = 'login.html';
+      };
+    }
+    // تفعيل زر القائمة (burger)
+    document.getElementById('sidebar-burger')?.addEventListener('click', function () {
+      document.getElementById('student-sidebar').classList.toggle('collapsed');
+    });
+  </script>
+  <style>
+    .student-sidebar {
+      position: fixed;
+      top: 0;
+      right: 0;
+      height: 100vh;
+      width: 250px;
+      background: #fff;
+      box-shadow: -2px 0 16px #2563eb22;
+      z-index: 1050;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.3s cubic-bezier(.4, 2, .6, 1), box-shadow 0.3s;
+    }
+
+    .student-sidebar.collapsed {
+      transform: translateX(100%);
+      box-shadow: none;
+    }
+
+    @media (max-width: 900px) {
+      .student-sidebar {
+        width: 90vw;
+        min-width: 0;
+      }
+    }
+  </style>
+</body>
+
+</html>

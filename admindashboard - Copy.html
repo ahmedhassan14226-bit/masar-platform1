@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لوحه التحكم - منصة الكورسات التعليمية</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="dark-mode.css">
+  <!-- Dashboard CSS -->
+  <link rel="stylesheet" href="admindashboard.css">
+</head>
+
+<body class="dashboard-body">
+  <!-- Header -->
+  <header class="navbar navbar-expand-lg navbar-light custom-navbar sticky-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold text-primary" href="index.html">
+        <img src="./img/logo.png" alt="Msar Logo">
+        <span class="site-name">Masar</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link " href="index.html">الرئيسية</a></li>
+          <li class="nav-item"><a class="nav-link" href="course-details.html">الكورسات</a></li>
+          <li class="nav-item"><a class="nav-link" href="teachers.html">المدرسين</a></li>
+          <li class="nav-item"><a class="nav-link" href="quize.html">اختبارات</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">عن الموقع</a></li>
+          <!-- أيقونة المهام منفصلة للموبايل فقط -->
+          <li class="nav-item dropdown d-md-none">
+            <a class="nav-link position-relative" href="#" id="tasksMenu" role="button" data-bs-toggle="dropdown"
+              aria-expanded="false" title="المهام">
+              <i class="fas fa-tasks fa-lg"></i>
+              <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
+                id="tasks-badge" style="font-size:0.7em;display:none;">0</span>
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="tasksMenu" style="min-width: 320px;">
+              <li class="dropdown-header fw-bold text-primary"><i class="fas fa-tasks me-2"></i>مهامي</li>
+              <li>
+                <hr class="dropdown-divider">
+              </li>
+              <li>
+                <div id="tasks-list" style="max-height:220px;overflow-y:auto;">
+                  <!-- المهام ستظهر هنا -->
+                </div>
+              </li>
+              <li>
+                <hr class="dropdown-divider">
+              </li>
+              <li>
+                <button class="dropdown-item text-center text-success" id="add-task-btn"><i class="fas fa-plus"></i>
+                  إضافة مهمة جديدة</button>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <button id="theme-toggle" class="theme-toggle ms-2">
+              <i class="fas fa-moon"></i>
+            </button>
+          </li>
+        </ul>
+        <!-- زر بحث احترافي في الهيدر -->
+        <form class="d-flex me-3" role="search" id="header-search-form" autocomplete="off">
+          <input class="form-control me-2" type="search" id="header-search-input" placeholder="ابحث عن كورس أو مدرس..."
+            aria-label="بحث" autocomplete="off">
+          <button class="btn btn-outline-primary" type="submit"><i class="fas fa-search"></i></button>
+          <div id="header-search-results" class="list-group position-absolute w-100"
+            style="z-index:9999;top:100%;right:0;display:none"></div>
+        </form>
+        <div class="d-flex align-items-center" id="header-auth-area">
+          <!-- سيتم توليد الدروب داون الخاص بالملف الشخصي هنا تلقائياً -->
+        </div>
+        <script src="student-dashboard.js"></script>
+        
+      </div>
+    </div>
+  </header>
+
+  <div class="container-fluid">
+    <div class="row">
+      <!-- Sidebar -->
+      <nav class="col-lg-2 d-none d-lg-block bg-light sidebar border-end min-vh-100 p-0 dashboard-sidebar">
+        <div class="position-sticky pt-4">
+          <ul class="nav flex-column gap-2">
+            <li class="nav-item">
+              <button class="nav-link w-100 text-start active dashboard-nav-btn" data-bs-toggle="pill"
+                data-bs-target="#v-courses">
+                <i class="fas fa-book me-2"></i> الكورسات
+              </button>
+            </li>
+            <li class="nav-item">
+              <button class="nav-link w-100 text-start dashboard-nav-btn" data-bs-toggle="pill"
+                data-bs-target="#v-students">
+                <i class="fas fa-users me-2"></i> الطلاب
+              </button>
+            </li>
+            <li class="nav-item">
+              <button class="nav-link w-100 text-start dashboard-nav-btn" data-bs-toggle="pill"
+                data-bs-target="#v-teachers">
+                <i class="fas fa-chalkboard-teacher me-2"></i> المدرسين
+              </button>
+            </li>
+            <li class="nav-item">
+              <button class="nav-link w-100 text-start dashboard-nav-btn" data-bs-toggle="pill"
+                data-bs-target="#v-analytics">
+                <i class="fas fa-chart-bar me-2"></i> الإحصائيات
+              </button>
+            </li>
+            <li class="nav-item">
+              <button class="nav-link w-100 text-start dashboard-nav-btn" data-bs-toggle="pill"
+                data-bs-target="#v-logs">
+                <i class="fas fa-history me-2"></i> السجلات
+              </button>
+            </li>
+            <li class="nav-item">
+              <button class="nav-link w-100 text-start dashboard-nav-btn" data-bs-toggle="pill"
+                data-bs-target="#v-settings">
+                <i class="fas fa-cogs me-2"></i> الإعدادات
+              </button>
+            </li>
+
+          </ul>
+        </div>
+      </nav>
+
+      <!-- Main Dashboard Content -->
+      <main class="col-lg-10 col-12 ms-auto px-md-4 py-4 dashboard-main">
+        <h1 class="mb-4 text-primary fw-bold text-center dashboard-title">لوحة تحكم المدير</h1>
+        <div id="admin-datetime" class="text-end text-muted mb-2"></div>
+
+        <!-- Quick Stats Cards -->
+        <div class="row g-4 mb-4">
+          <div class="col-6 col-md-3">
+            <div class="card text-center shadow-sm border-0">
+              <div class="card-body">
+                <i class="fas fa-users fa-2x mb-2 text-primary"></i>
+                <div class="fw-bold">الطلاب</div>
+                <div class="fs-4" id="quick-stats-students">1200</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="card text-center shadow-sm border-0">
+              <div class="card-body">
+                <i class="fas fa-chalkboard-teacher fa-2x mb-2 text-primary"></i>
+                <div class="fw-bold">المدرسين</div>
+                <div class="fs-4" id="quick-stats-teachers">35</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="card text-center shadow-sm border-0">
+              <div class="card-body">
+                <i class="fas fa-book fa-2x mb-2 text-primary"></i>
+                <div class="fw-bold">الكورسات</div>
+                <div class="fs-4" id="quick-stats-courses">22</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="card text-center shadow-sm border-0">
+              <div class="card-body">
+                <i class="fas fa-eye fa-2x mb-2 text-primary"></i>
+                <div class="fw-bold">زيارات اليوم</div>
+                <div class="fs-4" id="quick-stats-visits">+100</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="tab-content" id="dashboardVTabContent">
+          <div class="tab-pane fade show active" id="v-courses" role="tabpanel">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <select class="form-select w-auto" id="courseSort">
+                <option value="date">ترتيب حسب الأحدث</option>
+                <option value="name">ترتيب حسب الاسم</option>
+              </select>
+              <!-- حقل بحث الكورسات -->
+              <input type="text" class="form-control w-auto" id="courseSearch" placeholder="ابحث عن كورس..."
+                style="max-width:220px;">
+            </div>
+            <div class="row g-4 mb-4">
+              <div class="col-md-4">
+                <div class="card text-center shadow-sm">
+                  <div class="card-body">
+                    <i class="fas fa-book fa-2x mb-2 text-primary"></i>
+                    <h5 class="card-title">عدد الكورسات</h5>
+                    <p class="card-text fw-bold" id="courses-count">22</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card mb-4 shadow-sm">
+              <div class="card-header bg-primary text-white fw-bold d-flex justify-content-between align-items-center">
+                <span>أحدث الكورسات</span>
+                <button class="btn btn-success btn-sm" data-bs-toggle="modal" data-bs-target="#addCourseModal">
+                  <i class="fas fa-plus"></i> إضافة كورس جديد
+                </button>
+              </div>
+              <div class="card-body p-0">
+                <div class="table-responsive">
+                  <table class="table table-hover mb-0 text-center align-middle" id="courses-table">
+                    <thead class="table-light">
+                      <tr>
+                        <th>اسم المادة</th>
+                        <th>اسم المدرس</th>
+                        <th>رابط الكورس</th>
+                        <th>عدد الدروس</th>
+                        <th>تاريخ الإضافة</th>
+                        <th>حذف</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>الرياضيات للثانوية العامة</td>
+                        <td>أ. محمد أحمد</td>
+                        <td><a href="course-details.html">الرياضيات</a></td>
+                        <td>24</td>
+                        <td>2024-05-30</td>
+                        <td><button class="btn btn-danger btn-sm delete-course">حذف</button></td>
+                      </tr>
+                      <tr>
+                        <td>الفيزياء للثانوية العامة</td>
+                        <td>د. سمير محمود</td>
+                        <td><a href="course-details.html">الفيزياء</a></td>
+                        <td>18</td>
+                        <td>2024-05-28</td>
+                        <td><button class="btn btn-danger btn-sm delete-course">حذف</button></td>
+                      </tr>
+                      <tr>
+                        <td>اللغة الإنجليزية للثانوية العامة</td>
+                        <td>أ. عمر خالد</td>
+                        <td><a href="course-details.html">اللغة الإنجليزية</a></td>
+                        <td>25</td>
+                        <td>2024-05-25</td>
+                        <td><button class="btn btn-danger btn-sm delete-course">حذف</button></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tab-pane fade" id="v-students" role="tabpanel">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <select class="form-select w-auto" id="studentSort">
+                <option value="date">ترتيب حسب الأحدث</option>
+                <option value="name">ترتيب حسب الاسم</option>
+              </select>
+              <!-- حقل بحث الطلاب -->
+              <input type="text" class="form-control w-auto" id="studentSearch" placeholder="ابحث عن طالب..."
+                style="max-width:220px;">
+            </div>
+            <div class="row g-4 mb-4">
+              <div class="col-md-4">
+                <div class="card text-center shadow-sm">
+                  <div class="card-body">
+                    <i class="fas fa-users fa-2x mb-2 text-primary"></i>
+                    <h5 class="card-title">عدد الطلاب</h5>
+                    <p class="card-text fw-bold" id="students-count">1200</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card mb-4 shadow-sm">
+              <div class="card-header bg-primary text-white fw-bold d-flex justify-content-between align-items-center">
+                <span>أحدث الطلاب المسجلين</span>
+                <button class="btn btn-success btn-sm" data-bs-toggle="modal" data-bs-target="#addStudentModal">
+                  <i class="fas fa-plus"></i> إضافة طالب جديد
+                </button>
+              </div>
+              <div class="card-body p-0">
+                <div class="table-responsive">
+                  <table class="table table-hover mb-0 text-center align-middle" id="students-table">
+                    <thead class="table-light">
+                      <tr>
+                        <th>الاسم</th>
+                        <th>البريد الإلكتروني</th>
+                        <th>الصف الدراسي</th>
+                        <th>تاريخ التسجيل</th>
+                        <th>حذف</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>أحمد محمد</td>
+                        <td>ahmed@email.com</td>
+                        <td>ثالثة ثانوي</td>
+                        <td>2024-06-01</td>
+                        <td><button class="btn btn-danger btn-sm delete-student">حذف</button></td>
+                      </tr>
+                      <tr>
+                        <td>سارة علي</td>
+                        <td>sara@email.com</td>
+                        <td>ثانية ثانوي</td>
+                        <td>2024-05-28</td>
+                        <td><button class="btn btn-danger btn-sm delete-student">حذف</button></td>
+                      </tr>
+                      <tr>
+                        <td>محمد حسن</td>
+                        <td>mohamed@email.com</td>
+                        <td>أولى ثانوي</td>
+                        <td>2024-05-25</td>
+                        <td><button class="btn btn-danger btn-sm delete-student">حذف</button></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tab-pane fade" id="v-teachers" role="tabpanel">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <select class="form-select w-auto" id="teacherSort">
+                <option value="name">ترتيب حسب الاسم</option>
+                <option value="subject">ترتيب حسب المادة</option>
+              </select>
+              <!-- حقل بحث المدرسين -->
+              <input type="text" class="form-control w-auto" id="teacherSearch" placeholder="ابحث عن مدرس..."
+                style="max-width:220px;">
+            </div>
+            <div class="row g-4 mb-4">
+              <div class="col-md-4">
+                <div class="card text-center shadow-sm">
+                  <div class="card-body">
+                    <i class="fas fa-chalkboard-teacher fa-2x mb-2 text-primary"></i>
+                    <h5 class="card-title">عدد المدرسين</h5>
+                    <p class="card-text fw-bold" id="teachers-count">35</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card mb-4 shadow-sm">
+              <div class="card-header bg-primary text-white fw-bold d-flex justify-content-between align-items-center">
+                <span>المدرسين</span>
+                <button class="btn btn-success btn-sm" data-bs-toggle="modal" data-bs-target="#addTeacherModal">
+                  <i class="fas fa-plus"></i> إضافة مدرس جديد
+                </button>
+              </div>
+              <div class="card-body p-0">
+                <div class="table-responsive">
+                  <table class="table table-hover mb-0 text-center align-middle" id="teachers-table">
+                    <thead class="table-light">
+                      <tr>
+                        <th>الاسم</th>
+                        <th>البريد الإلكتروني</th>
+                        <th>المادة</th>
+                        <th>حذف</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>أ. محمد أحمد</td>
+                        <td>m.ahmed@email.com</td>
+                        <td>رياضيات</td>
+                        <td><button class="btn btn-danger btn-sm delete-teacher">حذف</button></td>
+                      </tr>
+                      <tr>
+                        <td>د. سمير محمود</td>
+                        <td>samir@email.com</td>
+                        <td>فيزياء</td>
+                        <td><button class="btn btn-danger btn-sm delete-teacher">حذف</button></td>
+                      </tr>
+                      <tr>
+                        <td>أ. عمر خالد</td>
+                        <td>omar@email.com</td>
+                        <td>إنجليزي</td>
+                        <td><button class="btn btn-danger btn-sm delete-teacher">حذف</button></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tab-pane fade" id="v-settings" role="tabpanel">
+            <div class="card shadow-sm mb-4">
+              <div class="card-header bg-primary text-white fw-bold">إعدادات المنصة</div>
+              <div class="card-body">
+                <form id="settingsForm">
+                  <div class="mb-3">
+                    <label class="form-label">اسم المنصة</label>
+                    <input type="text" class="form-control" id="platformName" value="Masar">
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label">البريد الإلكتروني</label>
+                    <input type="email" class="form-control" id="platformEmail" value="info@courses-platform.com">
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label">شعار المنصة</label>
+                    <input type="file" class="form-control" id="platformLogo" accept="image/*">
+                    <div class="mt-2">
+                      <img id="platformLogoPreview" src="./img/logo.png" alt="شعار المنصة"
+                        style="max-width:120px;max-height:60px;">
+                    </div>
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label">اللون الرئيسي للمنصة</label>
+                    <input type="color" class="form-control form-control-color" id="platformMainColor" value="#2563eb"
+                      title="اختر اللون الرئيسي">
+                  </div>
+                  <div class="form-check form-switch mb-3">
+                    <input class="form-check-input" type="checkbox" id="platformAllowRegister" checked>
+                    <label class="form-check-label" for="platformAllowRegister">السماح بتسجيل الطلاب الجدد</label>
+                  </div>
+                  <!-- إضافة لغة المنصة -->
+                  <div class="mb-3">
+                    <label class="form-label">لغة المنصة</label>
+                    <select class="form-select" id="platformLang">
+                      <option value="ar">العربية</option>
+                      <option value="en">English</option>
+                    </select>
+                  </div>
+                  <!-- إضافة وضع الصيانة -->
+                  <div class="form-check form-switch mb-3">
+                    <input class="form-check-input" type="checkbox" id="platformMaintenance">
+                    <label class="form-check-label" for="platformMaintenance">تفعيل وضع الصيانة</label>
+                  </div>
+                  <!-- تصدير واستيراد بيانات المنصة -->
+                  <div class="mb-3">
+                    <label class="form-label">تصدير/استيراد بيانات المنصة</label>
+                    <div class="d-flex gap-2">
+                      <button type="button" class="btn btn-outline-success" id="exportPlatformData"><i
+                          class="fas fa-download"></i> تصدير</button>
+                      <input type="file" id="importPlatformData" accept="application/json" class="form-control"
+                        style="max-width:220px;">
+                    </div>
+                  </div>
+                  <button type="submit" class="btn btn-primary">حفظ التغييرات</button>
+                </form>
+              </div>
+            </div>
+          </div>
+          <div class="tab-pane fade" id="v-analytics" role="tabpanel">
+            <div class="card shadow-sm mb-4">
+              <div class="card-header bg-primary text-white fw-bold">إحصائيات المنصة</div>
+              <div class="card-body">
+                <div class="row text-center">
+                  <div class="col-6 col-md-3 mb-3">
+                    <div class="border rounded p-3">
+                      <i class="fas fa-users fa-2x text-primary mb-2"></i>
+                      <div class="fw-bold">الطلاب</div>
+                      <div id="analytics-students" class="fs-4">1200</div>
+                    </div>
+                  </div>
+                  <div class="col-6 col-md-3 mb-3">
+                    <div class="border rounded p-3">
+                      <i class="fas fa-chalkboard-teacher fa-2x text-primary mb-2"></i>
+                      <div class="fw-bold">المدرسين</div>
+                      <div id="analytics-teachers" class="fs-4">35</div>
+                    </div>
+                  </div>
+                  <div class="col-6 col-md-3 mb-3">
+                    <div class="border rounded p-3">
+                      <i class="fas fa-book fa-2x text-primary mb-2"></i>
+                      <div class="fw-bold">الكورسات</div>
+                      <div id="analytics-courses" class="fs-4">22</div>
+                    </div>
+                  </div>
+                  <div class="col-6 col-md-3 mb-3">
+                    <div class="border rounded p-3">
+                      <i class="fas fa-eye fa-2x text-primary mb-2"></i>
+                      <div class="fw-bold">زيارات اليوم</div>
+                      <div id="analytics-visits" class="fs-4">+100</div>
+                    </div>
+                  </div>
+                </div>
+                <hr>
+                <div class="text-center text-muted">* هذه الإحصائيات للعرض فقط</div>
+              </div>
+            </div>
+          </div>
+          <div class="tab-pane fade" id="v-logs" role="tabpanel">
+            <div class="card shadow-sm mb-4">
+              <div class="card-header bg-primary text-white fw-bold">سجلات العمليات</div>
+              <div class="card-body">
+                <ul id="logs-list" class="list-group small">
+                  <li class="list-group-item">[2024-06-01 12:00] تم إضافة كورس جديد: الرياضيات</li>
+                  <li class="list-group-item">[2024-06-01 12:05] تم إضافة طالب جديد: أحمد محمد</li>
+                  <li class="list-group-item">[2024-06-01 12:10] تم حذف مدرس: د. سمير محمود</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Modals for إضافة كورس/طالب/مدرس جديد -->
+  <!-- Modal: إضافة كورس جديد -->
+  <div class="modal fade" id="addCourseModal" tabindex="-1" aria-labelledby="addCourseModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="addCourseModalLabel">إضافة كورس جديد</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="إغلاق"></button>
+        </div>
+        <form id="addCourseForm">
+          <div class="modal-body">
+            <div class="mb-3">
+              <label for="courseName" class="form-label">اسم المادة</label>
+              <input type="text" class="form-control" id="courseName" required>
+            </div>
+            <div class="mb-3">
+              <label for="teacherName" class="form-label">اسم المدرس</label>
+              <input type="text" class="form-control" id="teacherName" required>
+            </div>
+            <div class="mb-3">
+              <label for="courseLink" class="form-label">رابط الموقع/الكورس</label>
+              <input type="url" class="form-control" id="courseLink" required placeholder="https://example.com">
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إلغاء</button>
+            <button type="submit" class="btn btn-primary">إضافة الكورس</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+  <!-- زر إضافة كورس جديد للأدمن فقط -->
+  <div class="text-end mb-3">
+    <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#addCourseModal" id="showAddCourseBtn">
+      <i class="fas fa-plus"></i> إضافة كورس جديد
+    </button>
+  </div>
+  <!-- Modal: إضافة طالب جديد -->
+  <div class="modal fade" id="addStudentModal" tabindex="-1" aria-labelledby="addStudentModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <form id="addStudentForm" class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="addStudentModalLabel">إضافة طالب جديد</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="إغلاق"></button>
+        </div>
+        <div class="modal-body">
+          <div class="mb-3">
+            <label class="form-label">اسم الطالب</label>
+            <input type="text" class="form-control" id="studentName" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">البريد الإلكتروني</label>
+            <input type="email" class="form-control" id="studentEmail" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">الصف الدراسي</label>
+            <select class="form-select" id="studentGrade" required>
+              <option value="">اختر الصف</option>
+              <option>أولى ثانوي</option>
+              <option>ثانية ثانوي</option>
+              <option>ثالثة ثانوي</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إلغاء</button>
+          <button type="submit" class="btn btn-primary">إضافة</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <!-- Modal: إضافة مدرس جديد -->
+  <div class="modal fade" id="addTeacherModal" tabindex="-1" aria-labelledby="addTeacherModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <form id="addTeacherForm" class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="addTeacherModalLabel">إضافة مدرس جديد</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="إغلاق"></button>
+        </div>
+        <div class="modal-body">
+          <div class="mb-3">
+            <label class="form-label">اسم المدرس</label>
+            <input type="text" class="form-control" id="teacherFullName" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">البريد الإلكتروني</label>
+            <input type="email" class="form-control" id="teacherEmail" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">المادة</label>
+            <input type="text" class="form-control" id="teacherSubject" required>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إلغاء</button>
+          <button type="submit" class="btn btn-primary">إضافة</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="dashboard-toast" style="display:none;z-index:99999;"></div>
+
+  <footer class="footer-modern py-5 mt-5">
+    <div class="container">
+      <div class="row g-4 align-items-stretch">
+        <div class="col-lg-3 col-md-6 mb-4 mb-lg-0">
+          <h3 class="fs-5 fw-bold mb-3">عن الموقع</h3>
+          <p class="footer-desc mb-3">Masar منصة تعليمية متخصصة في تقديم دروس الثانوية العامة بطريقة مبسطة ومجانية.</p>
+          <div class="d-flex gap-3 social-icons">
+            <a href="#" class="footer-icon" aria-label="فيسبوك"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="footer-icon" aria-label="تويتر"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="footer-icon" aria-label="انستجرام"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="footer-icon" aria-label="يوتيوب"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6 mb-4 mb-lg-0">
+          <h3 class="fs-5 fw-bold mb-3">روابط سريعة</h3>
+          <ul class="list-unstyled footer-links">
+            <li class="mb-2"><a href="index.html">الرئيسية</a></li>
+            <li class="mb-2"><a href="course-details.html">الكورسات</a></li>
+            <li class="mb-2"><a href="teachers.html">المدرسين</a></li>
+            <li class="mb-2"><a href="about.html">عن الموقع</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3 col-md-6 mb-4 mb-lg-0">
+          <h3 class="fs-5 fw-bold mb-3">المواد الدراسية</h3>
+          <ul class="list-unstyled footer-links">
+            <li class="mb-2"><a href="course-details.html">اللغة العربية</a></li>
+            <li class="mb-2"><a href="course-details.html">اللغة الإنجليزية</a></li>
+            <li class="mb-2"><a href="course-details.html">الرياضيات</a></li>
+            <li class="mb-2"><a href="course-details.html">الفيزياء</a></li>
+            <li class="mb-2"><a href="course-details.html">الكيمياء</a></li>
+            <li class="mb-2"><a href="course-details.html">الأحياء</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <h3 class="fs-5 fw-bold mb-3">اتصل بنا</h3>
+          <ul class="list-unstyled footer-contact text-muted mb-3">
+            <li class="mb-2"><i class="fas fa-envelope ms-2"></i>masarteam@gmail.com</li>
+            <li class="mb-2"><i class="fas fa-phone ms-2"></i>+20 1101970882</li>
+            <li class="mb-2"><i class="fas fa-map-marker-alt ms-2"></i>بني سويف - مصر</li>
+          </ul>
+          <div class="newsletter-box mt-3">
+            <h4 class="fs-6 fw-semibold mb-2">اشترك في النشرة البريدية</h4>
+            <div class="input-group">
+              <input type="email" class="form-control newsletter-input" placeholder="أدخل بريدك الإلكتروني">
+              <button class="btn btn-primary newsletter-btn">اشتراك</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="text-center mt-5">
+        <small id="current-year"></small> &copy; Masar. جميع الحقوق محفوظة.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Custom JS -->
+  <script src="dark-mode.js"></script>
+  <script src="admindashboard.js"></script>
+  <script src="script.js"></script>
+</body>
+
+</html>
